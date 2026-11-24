@@ -5,27 +5,29 @@
 GitUnstuck is a browser guide with three destinations:
 
 - **Fix a problem:** paste Git output or choose a specific recovery path. Read the prerequisites, run one step at a time, and verify the result.
-- **Learn Git:** optional setup followed by six practical lessons: inspect, staging, history, branches/merges, remotes, and recovery. Each uses a fresh plain-text practice project, a prediction, observations, and an independent task.
+- **Learn Git:** choose Git fundamentals, platform training, or Git concept illustrations. Fundamentals includes optional setup and six practical lessons with examples and independent tasks.
 - **Find a command:** search the command reference for syntax, effects and examples.
 
 Pasted terminal content is processed in the current tab. The app does not upload or save that content. Theme and display preferences use local storage. No account or runtime package installation is required.
 
-## Development status
+Reference search text stays out of the URL while you type. Choose **Share search link** to include the current query in a link. Existing links containing a query still open with that search.
 
-The baseline course was published at revision `5678788` by the [successful Pages run](https://github.com/dazzo31/gitunstuck/actions/runs/42379373047). Live staging, feedback, remotes, exact reference return after reload and an existing recovery link were checked on 9 November 2026.
+## Learning areas
 
-The clarity follow-up was published at application revision `6913e3b` by the [successful Pages run](https://github.com/dazzo31/gitunstuck/actions/runs/42774274126). Live desktop/mobile checks passed on 10 November 2026 for the numbered index, three-stage preparation, both shell-command copies, checkpoint focus, prediction feedback, reference reload/return, remotes and an existing recovery link. Subsequent documentation-only commits can advance the site's revision marker; tested application and publication evidence are recorded in [learning evidence](docs/learning-evidence.md).
+- **Git fundamentals** takes you from reading repository state through staging, history, branches, remotes, and recovery. The course tree lists optional setup and six lessons, with checkpoints nested under the current lesson.
+- **GitHub, Bitbucket and GitLab** includes seven browser lessons, a platform comparison, and optional account walkthroughs. You can switch providers within a checkpoint and compare terminology, review rules, and automated checks.
+- **Git concept illustrations** contains the interactive file state and commit graph examples in a dedicated area.
 
-Follow-up checks: **15 PASS**, **1 BLOCKED** for native browser-menu zoom and screen-reader observation, and **2 HUMAN_PENDING** for actual beginner sessions and follow-up transfer checks. See [learning evidence](docs/learning-evidence.md) for the task tracker, tested artifacts and limitations. [Earlier release evidence](docs/recovery-audit/release.md) concerns the preceding recovery release.
+See the [changelog](CHANGELOG.md), [learning evidence](docs/learning-evidence.md), and [learning and design plan](docs/GITUNSTUCK_LEARNING_AND_DESIGN_IMPROVEMENT_PLAN.md). Live provider walkthroughs, native browser zoom, screen-reader observations, and learner sessions remain open.
 
 ## Follow the learning course
 
 To work through a lesson:
 
-1. Open **Learn Git**. Optional setup sits above the six numbered core lessons; **Start here** opens the inspection lesson. Every lesson remains directly accessible.
+1. Open **Learn Git** and choose **Start Git fundamentals**. The course navigation lists optional setup and the six core lessons. The current lesson’s checkpoints appear beneath its title. Every lesson remains directly accessible.
 2. Expand **Prepare this practice folder**. Choose **Bash / Git Bash** or **Windows PowerShell 5.1** to see the matching directory commands. Follow the three stages: choose a fresh folder, prepare Git locally, and create the starting snapshot. Each lesson uses its own practice directory.
 3. Use the checkpoint outline or the specific previous/next links. Predict the result, run commands in your terminal, and compare the actual observation. On later checkpoints, **About this lesson** holds the background and preparation remains available in a closed disclosure.
-4. Follow a lesson's reference link when needed, then use its **Return to…** link to resume the exact checkpoint, including after a reference reload. Attempt the independent task before opening its worked answer.
+4. Follow a lesson's reference link when needed, then use its return link to resume the exact checkpoint, including after a reference reload. Try the independent task, check the success criteria, and reveal a hint or worked answer as needed.
 
 The shell choice lasts only within the current tab and resets on reload. Browser navigation, predictions and restart controls affect the illustration; they do not execute Git or change your practice files.
 
@@ -41,7 +43,7 @@ Protected-branch guidance creates and publishes a new review branch. It does not
 
 ## Run and check locally
 
-Open `index.html` alongside `recovery.js`, `learning.js` and the SVG assets in a modern browser. Source checkout use needs no build. `#learn` opens the outline; `#learn/staging/edited-v3` opens a specific checkpoint. Lesson reference links retain their validated checkpoint through reload and search. Browser controls change illustrations only; the page cannot inspect or grade a real repository.
+Open `index.html` alongside `recovery.js`, `learning.js`, `platform-learning.js` and the SVG assets in a modern browser. The source checkout works without a build. Use `#learn` for the learning areas, `#learn/staging/edited-v3` for a core checkpoint, `#learn/platforms/compare` for the platform comparison, or `#learningIllustrations` for the illustrations. Browser controls change illustrative states. To verify your own repository, use the commands and expected observations in the lesson.
 
 Commands use Git 2.23+ syntax. Current learning fixtures ran on Git 2.56.0.windows.4; actual Git 2.23 runtime compatibility remains unverified. Bash and Windows PowerShell 5.1 setup blocks were executed in their actual shells. Use a fresh named directory for each lesson; practice identity, hook, signing and pager settings stay local. Replace uppercase reference placeholders with checked values; paths containing shell expansion characters or quotes need shell-specific quoting. Do not paste credentials into the guide.
 
@@ -63,7 +65,7 @@ npm run build:check
 npm run build
 ```
 
-Build-only minifiers are locked in `package-lock.json`; they are not browser dependencies. The build embeds the same `recovery.js` and `learning.js` consumed by the interface and tests into `dist/index.html`. Metadata records base Git HEAD, clean/dirty working-tree state, and a SHA-256 of source/build inputs so an uncommitted artifact is not mistaken for a clean revision. The Pages workflow runs `npm test` before building and deploying.
+Build-only minifiers are locked in `package-lock.json`. The build embeds `recovery.js`, `learning.js`, and `platform-learning.js` into `dist/index.html`. Metadata records Git HEAD, working tree state, and a SHA-256 fingerprint of source and build inputs. The Pages workflow runs `npm test` before building and deploying.
 
 ## Browser verification
 

@@ -19,12 +19,17 @@ async function checkClarityNavigation(browser) {
       assert.ok(heading.y>=header.y+header.height&&heading.y+heading.height<=1000,`${page.url()}: ${width} focused ${id} bounds ${JSON.stringify(heading)} clear header ${JSON.stringify(header)}`);
     }
     await page.goto(base+'#learn');await focused('learnTitle');
-    assert.equal(await page.locator('ol.course-list > li').count(),6,'Six core lessons have a semantic sequence');
-    assert.deepEqual(await page.locator('.course-list > li > a').evaluateAll(links=>links.map(link=>link.getAttribute('href'))),require('../learning.js').lessons.filter(item=>!item.optional).map(item=>`#learn/${item.id}/${item.checkpoints[0].id}`));
-    assert.equal(await page.locator('.course-setup a').evaluate(link=>link.closest('ol')),null,'Optional setup is outside the required sequence');
-    assert.equal(await page.locator('.course-start-label').count(),1,'One clear start link');
-    assert.equal(await page.locator('#learningIllustrations > summary').isVisible(),true,'Advanced visual access is retained');
-    await page.locator('#learningCourse a[href="#learn/staging/initial"]').click();await focused('lessonTitle');
+    assert.equal(await page.locator('.fundamentals-tree').count(),0,'The fundamentals tree belongs to the course');
+    assert.equal(await page.getByRole('link',{name:'Explore the illustrations'}).isVisible(),true);
+    assert.equal(await page.locator('#learningIllustrations').isVisible(),false,'The illustration area stays off the course picker');
+    await page.getByRole('link',{name:'Start Git fundamentals'}).click();await focused('lessonTitle');
+    const tree=page.getByRole('navigation',{name:'Git fundamentals'});
+    assert.equal(await tree.locator('.fundamentals-lessons > li').count(),6);
+    assert.equal(await tree.locator('.course-setup a').evaluate(link=>link.closest('ol')),null,'Optional setup is outside the required sequence');
+    assert.equal(await tree.locator('.fundamentals-lessons > li .checkpoint-branch').count(),1,'Only the current lesson shows checkpoints');
+    const navBox=await tree.boundingBox(),readingBox=await page.locator('.lesson-reading').boundingBox();
+    assert.ok(width>768?navBox.x<readingBox.x:navBox.y<readingBox.y,'Course tree sits beside the lesson on desktop and above it on mobile');
+    await tree.getByRole('link',{name:'Choose what goes into a commit',exact:true}).click();await focused('lessonTitle');
     await page.locator('.lesson-movement a').first().click();await focused('checkpointTitle');
     await page.locator('.lesson-outline a[href="#learn/staging/edited-v3"]').click();await focused('checkpointTitle');
     assert.equal(await page.locator('.lesson-outline [aria-current="step"]').getAttribute('href'),'#learn/staging/edited-v3');
@@ -42,7 +47,7 @@ async function checkClarityNavigation(browser) {
     await page.locator('[data-learning-reference]').click();await page.reload();await page.locator('[data-learning-return]').click();await focused('checkpointTitle');
     await page.goto(base+'#learn/not-real/initial');await focused('learnTitle');
     await page.goto(base+'#reference');await page.locator('[data-learning-return]').click();await focused('learnTitle');
-    await page.locator('.course-list a').first().click();await focused('lessonTitle');
+    await page.getByRole('link',{name:'Start Git fundamentals'}).click();await focused('lessonTitle');
     await page.close();
   }
 }
@@ -158,7 +163,7 @@ async function checkLearningPresentation(browser) {
       assert.deepEqual((await contrastForPage()).failures,[],`${width} ${theme} selected-shell setup contrast`);
       await controlContrast(page.locator('#learningShell'));
       await page.goto(base+'#learn/staging/committed-v2');
-      await page.locator('.learning-about > summary').click();await page.locator('.learning-setup > summary').click();await page.locator('#learningSupport > summary').click();await page.locator('.learning-transfer summary').click();
+      await page.locator('.learning-about > summary').click();await page.locator('.learning-setup > summary').click();await page.locator('#learningSupport > summary').click();await page.locator('.practice-answer > summary').click();
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Expanded About/setup/support/answer reflow');
     }
     // Keyboard operation starts at the focused lesson heading, with no mouse or scripted focus.
@@ -189,7 +194,7 @@ async function checkLearningPresentation(browser) {
     await page.waitForFunction(()=>document.querySelector('#liveAnnouncer').textContent.includes('copy it manually'));
     for(const theme of ['light','dark']){await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);await controlContrast(copy);}
     assert.equal(await page.locator('textarea[style*="-9999px"]').count(),0);
-    await page.goto(base+'#learn/staging/committed-v2');await page.locator('.learning-transfer summary').click();
+    await page.goto(base+'#learn/staging/committed-v2');await page.locator('.practice-answer > summary').click();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Expanded transfer answer contains long commands');
     // CSS zoom exercises enlarged text/reflow; actual browser-UI zoom remains separately documented.
     if(width===1440) {
@@ -219,7 +224,7 @@ async function checkLearningPresentation(browser) {
       await page.goto(target);await page.waitForFunction(()=>document.documentElement.dataset.destination==='fix');
       if(new URL(target).pathname.endsWith('/dist/index.html')) {
         const crypto=require('node:crypto'),fingerprint=crypto.createHash('sha256');
-        const inputs=['index.html','recovery.js','learning.js','scripts/build.mjs','package-lock.json',...fs.readdirSync(root).filter(name=>name.endsWith('.svg'))].sort();
+        const inputs=['index.html','recovery.js','learning.js','platform-learning.js','scripts/build.mjs','package-lock.json',...fs.readdirSync(root).filter(name=>name.endsWith('.svg'))].sort();
         for(const name of inputs)fingerprint.update(name+'\0').update(fs.readFileSync(path.join(root,name)));
         assert.equal(await page.locator('meta[name="gitunstuck-source-sha256"]').getAttribute('content'),fingerprint.digest('hex'),'Built artifact identifies the exact tested source inputs');
       }
@@ -260,7 +265,7 @@ async function checkLearningPresentation(browser) {
       assert.match(await page.locator('.learning-setup').innerText(),/Confirm location and local identity before committing/);
       await page.locator('.lesson-outline a[href="#learn/setup/confirmed"]').click();
       assert.equal(await page.locator('#checkpointTitle').innerText(),'Verify the starting snapshot');
-      await page.locator('.learning-transfer summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/gitunstuck-setup/);
+      await page.locator('.practice-answer > summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/gitunstuck-setup/);
       await page.locator('.next-lesson a').click();assert.equal(new URL(page.url()).hash,'#learn/inspect/initial');
       for(const point of learning.lesson('inspect').checkpoints) {
         await page.locator(`.lesson-outline a[href="#learn/inspect/${point.id}"]`).click();
@@ -272,9 +277,10 @@ async function checkLearningPresentation(browser) {
           }
         }
       }
-      await page.locator('.learning-transfer summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/checklist remains untracked/);
+      await page.locator('.practice-answer > summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/checklist remains untracked/);
       await page.locator('.next-lesson a').click();assert.equal(new URL(page.url()).hash,'#learn/staging/initial');
       await page.goto(base+'#learn');
+      await page.getByRole('link',{name:'Start Git fundamentals'}).click();
       await page.locator('#learningCourse a[href="#learn/staging/initial"]').click();
       await page.locator('#lessonTitle').waitFor({state:'visible'});
       for(const point of learning.lesson('staging').checkpoints) {
@@ -285,8 +291,8 @@ async function checkLearningPresentation(browser) {
         assert.ok(await page.locator('.lesson-outline [aria-current="step"]').count()===1);
       }
       assert.match(await page.locator('.learning-transfer').innerText(),/checklist.txt/);
-      await page.locator('.learning-transfer summary').click();
-      assert.equal(await page.locator('.learning-transfer details').evaluate(e=>e.open),true);
+      await page.locator('.practice-answer > summary').click();
+      assert.equal(await page.locator('.practice-answer').evaluate(e=>e.open),true);
       await page.locator('[data-learning-reset]').click();
       assert.equal(new URL(page.url()).hash,'#learn/staging/initial');
       await page.locator('.lesson-outline a[href="#learn/staging/edited-v3"]').click();
@@ -315,6 +321,8 @@ async function checkLearningPresentation(browser) {
       assert.equal(new URL(page.url()).searchParams.get('learnStep'),'edited-v3');
       await page.reload();await page.locator('#referenceLearningContext [data-learning-return]').waitFor({state:'visible'});assert.match(await page.locator('#referenceLearningContext').innerText(),/Return to.*Edit again without staging/);
       await page.locator('#searchInput').fill('reflog');
+      assert.equal(new URL(page.url()).searchParams.has('q'),false);
+      await page.getByRole('button',{name:'Share search link'}).click();
       await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='reflog');
       assert.equal(new URL(page.url()).searchParams.get('learnReturn'),'staging');
       const contextualReference=page.url();await page.reload();await page.waitForFunction(()=>document.querySelector('#searchInput').value==='reflog');assert.equal(await page.locator('#searchInput').inputValue(),'reflog');
@@ -327,14 +335,20 @@ async function checkLearningPresentation(browser) {
       for(const [hash,recipe,expected] of [['#undo-staged','unstage','#learn/staging/edited-v3'],['#card-detached','detached','#learn/branches/initial'],['#card-sync','sync','#learn/remotes/fetched']]) {
         await page.goto(base+hash);const teaching=page.locator(`[data-recipe="${recipe}"] .recipe-learning-link a:visible`).first();
         await teaching.click();assert.equal(new URL(page.url()).hash,expected);
+        await page.reload();
+        await page.getByRole('link',{name:'Return to recovery guidance'}).click();
+        assert.equal(new URL(page.url()).hash,hash);
+        assert.equal(new URL(page.url()).search,'');
       }
+      await page.goto(base+'?practiceFrom=https%3A%2F%2Fexample.com#learn/inspect/initial');
+      assert.equal(await page.getByRole('link',{name:'Return to recovery guidance'}).count(),0);
       await page.goto(base+'#learn/history/initial');
       for(const point of learning.lesson('history').checkpoints) {
         await page.locator(`.lesson-outline a[href="#learn/history/${point.id}"]`).click();
         assert.equal(await page.locator('#checkpointTitle').innerText(),point.title);
         if(point.prediction)for(const choice of point.prediction.choices){await page.locator(`[data-prediction="${choice.id}"]`).click();assert.equal(await page.locator('#learningFeedback').textContent(),choice.feedback);}
       }
-      await page.locator('.learning-transfer summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/Only checklist.txt changed/);
+      await page.locator('.practice-answer > summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/Only checklist.txt changed/);
       await page.locator('.next-lesson a').click();assert.equal(new URL(page.url()).hash,'#learn/branches/initial');
       for(const point of learning.lesson('branches').checkpoints) {
         await page.locator(`.lesson-outline a[href="#learn/branches/${point.id}"]`).click();
@@ -354,7 +368,7 @@ async function checkLearningPresentation(browser) {
           await page.screenshot({path:path.join(output,`${label}-branches-conflict.png`)});
         }
       }
-      await page.locator('.learning-transfer summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/without another commit/);
+      await page.locator('.practice-answer > summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/without another commit/);
       await page.goto(base+'#learn/branches/conflicted');await page.reload();
       assert.equal(await page.locator('.learning-comparison th').nth(1).innerText(),'Index — unresolved versions');
       await page.locator('[data-learning-reset]').click();assert.equal(new URL(page.url()).hash,'#learn/branches/initial');
@@ -381,7 +395,7 @@ async function checkLearningPresentation(browser) {
         }
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Remote comparison stays within page');
       }
-      await page.locator('.learning-transfer summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/without changing Tuesday/);
+      await page.locator('.practice-answer > summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/without changing Tuesday/);
       await page.reload();assert.equal(await page.locator('#checkpointTitle').innerText(),'Integrate the fetched commit');
       await page.locator('.next-lesson a').click();assert.equal(new URL(page.url()).hash,'#learn/recovery/initial');
       for(const point of learning.lesson('recovery').checkpoints) {
@@ -400,7 +414,7 @@ async function checkLearningPresentation(browser) {
           assert.equal(await page.evaluate(()=>window.testClipboard.at(-1)),'git restore -- checklist.txt');
         }
       }
-      await page.locator('.learning-transfer summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/Choose unstage/);
+      await page.locator('.practice-answer > summary').click();assert.match(await page.locator('.learning-transfer').innerText(),/Choose unstage/);
       assert.equal(await page.locator('.learning-transfer [data-learning-recipe="unstage"]').count(),1);
       await page.goto(base+'#zone-staging');
       for(const point of learning.lesson('staging').checkpoints) {
@@ -430,20 +444,22 @@ async function checkLearningPresentation(browser) {
         assert.equal(await page.locator('#learningCourse img').count(),0);
       }
       await page.locator('.destination-link[data-destination="learn"]').click();await page.locator('#learn').waitFor({state:'visible'});
-      if(!await page.locator('#learningIllustrations').evaluate(e=>e.open))await page.locator('#learningIllustrations > summary').click();
-      await page.mouse.move(0,0);
-      const lessonLink=page.locator('.learning-path a').first();
-      const linkStyle=await lessonLink.evaluate(element=>({color:getComputedStyle(element).color,decoration:getComputedStyle(element).textDecorationLine}));
-      assert.equal(linkStyle.decoration,'none');
-      assert.equal(linkStyle.color,'rgb(4, 120, 87)','Learning links use the green theme colour rather than the browser default');
-      const lessonTreatment=await lessonLink.evaluate(element=>({display:getComputedStyle(element).display,arrow:getComputedStyle(element,'::after').content,radius:getComputedStyle(element).borderRadius}));
-      assert.equal(lessonTreatment.display,'flex');assert.equal(lessonTreatment.radius,'6px');assert.ok(lessonTreatment.arrow.includes('\u2192'));
-      await page.locator('.learning-path a[href="#analogy-staging"]').click();await page.waitForFunction(()=>location.hash==='#analogy-staging');
+      await page.getByRole('link',{name:'Explore the illustrations'}).click();
+      await page.getByRole('heading',{name:'Git concept illustrations',exact:true}).waitFor({state:'visible'});
+      assert.equal(await page.locator('.learn-pathways').isVisible(),false);
+      assert.equal(await page.locator('.learning-path').count(),0);
+      assert.equal(await page.locator('#beginnerPrimer').isVisible(),true);
+      await page.goto(base+'#analogy-staging');
       assert.equal(await page.locator('#analogy-staging').isVisible(),true);
       await page.locator('.destination-link[data-destination="reference"]').click();await page.locator('#reference').waitFor({state:'visible'});
       await page.locator('#searchInput').fill('reflog');assert.equal(await page.locator('#card-reflog').isVisible(),true);assert.equal(await page.locator('#card-init').isVisible(),false);
+      assert.equal(new URL(page.url()).searchParams.has('q'),false);
+      await page.getByRole('button',{name:'Share search link'}).click();
       const searchUrl=page.url();await page.reload();await page.waitForFunction(()=>document.querySelector('#searchInput').value==='reflog');assert.equal(await page.locator('#card-reflog').isVisible(),true);
       await page.locator('.destination-link[data-destination="fix"]').click();await page.goBack();await page.waitForFunction(()=>document.documentElement.dataset.destination==='reference');assert.equal(await page.locator('#searchInput').inputValue(),'reflog');assert.equal(page.url(),searchUrl);
+      await page.locator('#searchInput').fill('private-reference-input');
+      await page.waitForFunction(()=>!new URLSearchParams(location.search).has('q'));
+      assert.equal(new URL(page.url()).searchParams.has('q'),false,'Editing a shared query removes it from the URL');
       // Old hashes must reveal the correct destination, including advanced cards.
       for(const [hash,selector,destination] of [['#undo-lost-reflog','#treeSolutionPanel [data-recipe="reflog"]','fix'],['#card-detached','#card-detached','reference'],['#forge-gitlab/secret','#forgeDisplayPanel [data-recipe="secret"]','reference'],['#zone-staging','#zoneDetailPanel','learn'],['#terminalAnalyzer','#statusInputText','fix']]){
         await page.goto(target.split('#')[0].split('?')[0]+hash);await page.locator(selector).waitFor({state:'visible'});assert.equal(await page.evaluate(()=>document.documentElement.dataset.destination),destination);
@@ -459,7 +475,8 @@ async function checkLearningPresentation(browser) {
       await page.goto(target.split('#')[0].split('?')[0]+'#forge-bitbucket/secret');await page.locator('#forgeDisplayPanel [data-recipe="secret"]').waitFor({state:'visible'});await page.locator('#card-forge-troubleshoot .card-link-btn').first().click();assert.ok((await page.evaluate(()=>window.testClipboard.at(-1))).endsWith('#forge-bitbucket/secret'));
       for(const recipe of await page.locator('[data-recipe]').all()) {
         const key=await recipe.getAttribute('data-recipe');
-        const headings=await recipe.locator('h4').allTextContents();const compact=await recipe.evaluate(element=>element.classList.contains('recipe-compact'));assert.deepEqual(headings,compact?['What this means','Check before continuing','What changes','Steps','Confirm it worked','If it didn’t work']:['What this means','Check before continuing','Steps','What changes','Confirm it worked','If it didn’t work']);
+        const headings=await recipe.locator('h4').allTextContents();
+        assert.deepEqual(headings,['What this means','Check before continuing','What changes',key==='inspect'?'Inspect the repository':'Steps','Confirm it worked','If it didn’t work']);
         const commands=await recipe.locator('.recovery-steps > li pre code').allTextContents();assert.deepEqual(commands,require('../recovery.js').recipes[key].steps.map(s=>s.code));
         const documentation=recipe.locator(':scope > .card-source a');const inherited=await recipe.evaluate(element=>Boolean(element.closest('#forgeDisplayPanel')))&&['secretFile','secretSource'].includes(key);assert.equal(await documentation.count(),inherited?0:1);
         if(!inherited){assert.equal((await documentation.textContent()).trim(),'Official documentation');const treatment=await documentation.evaluate(element=>({display:getComputedStyle(element).display,decoration:getComputedStyle(element).textDecorationLine,radius:getComputedStyle(element).borderRadius}));assert.equal(treatment.display,'inline-flex');assert.equal(treatment.decoration,'none');assert.equal(treatment.radius,'6px');}
@@ -472,7 +489,7 @@ async function checkLearningPresentation(browser) {
       assert.equal(await page.locator('#reference .execution-instructions').count(),0,'Common execution guidance belongs above the reference, once');assert.equal(await page.locator('#card-stage [data-recipe="stage"] > h3').count(),0,'The card title must not repeat inside its recipe');
       const stageDetails=page.locator('#card-stage .recipe-details');assert.equal(await stageDetails.evaluate(element=>element.open),false);assert.equal(await page.locator('#card-stage .card-check').count(),0,'Do not inject a second prerequisite checklist');await stageDetails.locator('summary').click();assert.equal(await page.locator('#card-stage .recovery-steps').isVisible(),true);
       await page.locator('.destination-link[data-destination="learn"]').click();assert.match(await page.locator('.graph-subtitle').textContent(),/Each time you create a commit/);assert.doesNotMatch(await page.locator('#learn').textContent(),/automatic scrapbook|Each time you save|Two-Way Highway|Data Flow Lifecycle/);
-      if(!await page.locator('#learningIllustrations').evaluate(e=>e.open))await page.locator('#learningIllustrations > summary').click();
+      await page.getByRole('link',{name:'Explore the illustrations'}).click();
       await page.locator('#analogy-remote .analogy-action-btn').click();await page.locator('#card-sync [data-recipe="sync"]').waitFor({state:'visible'});assert.equal(await page.locator('#card-sync .card-title').innerText(),'Update a branch from its remote');assert.equal(await page.locator('#sync-diverged').evaluate(element=>element.open),false);await page.locator('#sync-diverged > summary').click();assert.equal(await page.locator('#sync-diverged [data-recipe="diverged"]').isVisible(),true);
       assert.equal(await page.locator('#heroJumpToAnalyzer').count(),0,'Do not jump to an input already visible in the hero');
       for(const destination of ['fix','learn','reference']) {
@@ -483,7 +500,12 @@ async function checkLearningPresentation(browser) {
         await page.screenshot({path:path.join(output,`${label}-${destination}.png`),fullPage:false});
       }
       await page.goto(base+'#fix');const privateMarker='PRIVATE-LEARNER-TEXT-71839';await page.locator('#statusInputText').fill(privateMarker);await page.locator('#analyzeStatusBtn').click();
-      await page.locator('.destination-link[data-destination="learn"]').click();await page.locator('#learningCourse a[href="#learn/staging/initial"]').click();await page.locator('[data-learning-reference]').click();
+      await page.locator('#analyzerResultPanel .recipe-learning-link a').click();
+      assert.equal(new URL(page.url()).hash,'#learn/inspect/initial');
+      assert.equal(new URL(page.url()).search,'?practiceFrom=fix');
+      await page.getByRole('link',{name:'Return to recovery guidance'}).click();
+      assert.equal(await page.locator('#statusInputText').inputValue(),privateMarker,'Same-tab return keeps the analyzer input in memory');
+      await page.locator('.destination-link[data-destination="learn"]').click();await page.getByRole('link',{name:'Start Git fundamentals'}).click();await page.locator('#learningCourse a[href="#learn/staging/initial"]').click();await page.locator('[data-learning-reference]').click();
       assert.equal(page.url().includes(privateMarker),false);assert.equal(requests.some(url=>url.includes(privateMarker)),false);assert.equal(messages.some(message=>message.text.includes(privateMarker)),false);
       assert.equal(await page.evaluate(marker=>[...Object.values(localStorage),...Object.values(sessionStorage)].some(value=>value.includes(marker)),privateMarker),false,'Terminal text is not persisted');
       await page.goto(base+'#reference');const printDetails=page.locator('#card-stage .recipe-details');assert.equal(await printDetails.evaluate(e=>e.open),false);
@@ -497,6 +519,7 @@ async function checkLearningPresentation(browser) {
     }
     await checkClarityNavigation(browser);
     await checkClarityPreparation(browser);
+    await require('./platform-browser.cjs')(browser,target,output);
     const learningPresentation=await checkLearningPresentation(browser);
     fs.writeFileSync(path.join(output,'browser-results.json'),JSON.stringify({target,results,learningPresentation},null,2));console.log(JSON.stringify({results,learningPresentation},null,2));
   } finally {await browser.close();}

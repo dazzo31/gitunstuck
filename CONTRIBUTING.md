@@ -1,7 +1,7 @@
 # Contributing to GitUnstuck
 
 Thanks for your interest in contributing. GitUnstuck is a dependency-free,
-client-side application: `index.html`, shared `recovery.js` and `learning.js`, SVG assets and automated tests.
+client-side application with `index.html`, shared recovery and learning modules, SVG assets, and automated tests.
 We welcome contributions that keep it small, private, and easy to run.
 
 ## How to contribute
@@ -22,9 +22,9 @@ We welcome contributions that keep it small, private, and easy to run.
 ## Coding conventions
 
 - **Zero dependencies.** Do not add npm packages, external fonts, external
-  scripts or runtime frameworks. Preserve the existing build-only minifiers. Source use opens `index.html` alongside `recovery.js` and `learning.js`.
+  scripts or runtime frameworks. Preserve the existing build-only minifiers. Source use opens `index.html` alongside `recovery.js`, `learning.js`, and `platform-learning.js`.
 - **Privacy first.** Pasted terminal output stays in the browser tab. Never
-  transmit input over the network, and do not log or store it.
+  transmit input over the network, and do not log or store it. Add reference query text to a URL only when the learner chooses **Share search link**.
 - **Risk-aware guidance.** Every destructive command must be paired with a
   "When to stop" gate, a "Check first" read-only checklist, and an authoritative
   source citation (see the existing cards for the pattern).
@@ -38,10 +38,12 @@ We welcome contributions that keep it small, private, and easy to run.
 - `index.html` — markup, styles, navigation and rendering.
 - `recovery.js` — shared recipe data and diagnosis logic.
 - `learning.js` — canonical lessons, controlled Git/editor actions, manifests, routes and pure transitions.
+- `platform-learning.js` — canonical hosted-platform content, routes and illustrative review policies; no service calls or command execution.
 - `tests/test-analyzer.js` — parser, data and source assertions.
 - `tests/test-recovery.js` — executable disposable-repository scenarios.
 - `tests/test-learning.js` — all lesson and independent-task outcomes, reference/parent checks and actual shell setup runs.
 - `tests/test-browser.cjs` — optional browser journey and presentation checks.
+- `tests/test-platform-learning.js` and `tests/platform-browser.cjs` — platform state, Git fixture and browser checks.
 - `docs/` — plans, feature specifications, and design notes.
 - `.github/` — CI workflows, issue/PR templates, and funding configuration.
 

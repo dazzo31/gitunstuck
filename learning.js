@@ -77,6 +77,8 @@
     ],
     independent:{
       title:'Choose one version and leave another file out',
+      hint:'Think about when the index last received the contents of notes.txt.',
+      success:'Your commit contains Tuesday. The Wednesday edit is still unstaged, and the checklist remains untracked.',
       task:'In the same practice repository, replace notes.txt with Meet on Tuesday and save. Stage only notes.txt. Then change it to Meet on Wednesday without staging again. Create checklist.txt containing Bring a notebook. Commit only the staged Tuesday version, leaving Wednesday and the checklist outside the commit. Predict the result before opening the answer.',
       actions:[edit('notes.txt','Meet on Tuesday\n'),git('add','--','notes.txt'),edit('notes.txt','Meet on Wednesday\n'),edit('checklist.txt','Bring a notebook\n'),git('commit','-m','Record the Tuesday meeting')],
       inspect:[git('show','HEAD:notes.txt'),git('diff','--staged'),git('diff'),git('status','--short'),git('ls-tree','--name-only','HEAD')],
@@ -102,6 +104,8 @@
     ],
     independent:{
       title:'Confirm the context without changing it',
+      hint:'Check the shell’s current directory first. Then ask Git for the repository root and local identity.',
+      success:'Git reports the expected practice path and local author identity. The working tree stays clean.',
       task:'Close and reopen your terminal, return to gitunstuck-setup, and check its top-level path and local author identity before running another repository-changing command. Explain why a different path or missing identity should stop the exercise.',
       actions:[],inspect:[git('rev-parse','--show-toplevel'),git('config','--local','--get','user.name'),git('config','--local','--get','user.email'),git('status','--short')],
       answer:'Use pwd in Bash or Get-Location in PowerShell to locate yourself. Change to your existing gitunstuck-setup directory, then run the checks below. The repository path must match it; local identity should show Practice Learner and learner@example.invalid. A different path risks changing the wrong project. If identity is missing, repeat only the two local identity commands from setup in the checked practice repository. Status should still be empty; this task intentionally creates no new changes.',
@@ -142,6 +146,8 @@
     ],
     independent:{
       title:'Read a fresh mixed state',
+      hint:'Read the two status columns independently. Check staged content with git show :notes.txt.',
+      success:'You can account for both versions of notes.txt and explain why normal diff output excludes the untracked checklist.',
       task:'Save notes.txt as Confirm the room and stage only it. Then save it as Confirm the room and time without staging again. Change the untracked checklist to Bring two notebooks. Predict the status columns and the content selected for a commit; explain why an empty checklist entry in git diff is not evidence that the checklist was committed.',
       actions:[edit('notes.txt','Confirm the room\n'),git('add','--','notes.txt'),edit('notes.txt','Confirm the room and time\n'),edit('checklist.txt','Bring two notebooks\n')],
       inspect:[git('status','--short'),git('diff'),git('diff','--staged'),git('show',':notes.txt'),git('status','--short','--ignored')],
@@ -187,6 +193,8 @@
     ],
     independent:{
       title:'Commit the checklist and leave a later time edit',
+      hint:'Check the staged paths before committing. Afterwards, inspect the new commit separately from the working diff.',
+      success:'The commit changes only the checklist, has the previous commit as its parent, and leaves the time edit unstaged.',
       task:'Replace checklist.txt with Bring two notebooks and stage only that file. Then change notes.txt to Meet at 11 without staging it. Record a focused checklist commit with a meaningful message. Verify the new snapshot, changed paths, parent relationship and remaining working edit.',
       actions:[edit('checklist.txt','Bring two notebooks\n'),git('add','--','checklist.txt'),edit('notes.txt','Meet at 11\n'),git('commit','-m','Prepare two notebooks')],
       inspect:[git('show','HEAD:checklist.txt'),git('show','HEAD:notes.txt'),git('show','--stat','--oneline','HEAD'),git('log','-3','--oneline'),git('diff','--staged'),git('diff'),git('status','--short')],
@@ -297,6 +305,8 @@
         observation:'Main now identifies b7, with b6 and b5 as parents. The committed, indexed and working notes all say Meet at 10:30. The merge is no longer active and no uncommitted changes remain. Topic-time still identifies b5.'}
     ],
     independent:{title:'Change the location on a new branch',
+      hint:'Record both branch tips before and after integration. Compare commit IDs as well as file contents.',
+      success:'Main and the topic branch end at the same library commit. Its only parent is the previous main tip.',
       task:'From the clean resolved state, create topic-location. Change notes.txt to Meet in the library, stage it, and commit with a meaningful message. Return to main and fast-forward it from topic-location. Predict which references move and whether another commit is created by the fast-forward.',
       actions:[git('switch','-c','topic-location'),edit('notes.txt','Meet in the library\n'),git('add','--','notes.txt'),record('b8','Choose the library'),git('switch','main'),git('merge','--ff-only','topic-location')],
       inspect:[git('branch','--show-current'),git('log','--all','--oneline','--decorate'),git('show','HEAD:notes.txt'),git('show','-s','--format=%P','HEAD'),git('status','--short')],
@@ -364,6 +374,8 @@
         observation:'Learner main advances to the existing r1 and the working file now says Meet on Tuesday. No new merge commit is created. Both copies and the shared branch agree, and all working files are clean.'}
     ],
     independent:{title:'Exchange a different meeting change',
+      hint:'Name the repository and the exact ref each time you write down a tip.',
+      success:'Your observations distinguish what changed when the partner pushed, when the learner fetched, and when the learner integrated.',
       task:'In the partner copy, change the note to Meet on Thursday, commit it and publish it. Before fetching in learner, predict local main, origin/main and shared main. Then fetch, confirm learner notes are still Tuesday, and choose an appropriate integration. Explain which operation first changes learner’s working content.',
       actions:[at('partner',edit('notes.txt','Meet on Thursday\n')),at('partner',git('add','--','notes.txt')),at('partner',record('r2','Arrange the Thursday meeting')),at('partner',git('push','origin','main')),at('learner',git('fetch','origin')),at('learner',git('merge','--ff-only','origin/main'))],
       checkpoints:[{id:'published',afterAction:3,state:remoteState('r1','r1','r2','r2','r2')},{id:'fetched',afterAction:4,state:remoteState('r1','r2','r2','r2','r2')},{id:'integrated',afterAction:5,state:remoteState('r2','r2','r2','r2','r2')}],
@@ -432,6 +444,8 @@
         observation:'A new revert commit restores the one-notebook checklist and keeps the wanted note. The checklist commit and the note commit remain in history. The repository ends clean. Revert adds history; it does not erase a commit or remove a secret from old history.'}
     ],
     independent:{title:'Choose from a different mixed state',
+      hint:'Decide which location should change before choosing a command. Check both diffs first.',
+      success:'The working draft remains intact, the staged diff is empty, and no new commit appears.',
       task:'Save notes.txt as Keep this later draft and stage it. Then save Keep this later draft and detail without staging again. Keep the current working contents but remove the notes change from the next commit. The intermediate staged-only draft is not needed. Choose among unstage, discard and revert and justify which state should change.',
       actions:[edit('notes.txt','Keep this later draft\n'),git('add','--','notes.txt'),edit('notes.txt','Keep this later draft and detail\n'),git('restore','--staged','--','notes.txt')],
       gateBefore:3,gate:{recipe:'unstage',stop:'Stop if you need the intermediate staged-only draft; save it separately first. This task explicitly keeps the current working version instead.',values:{FILE:'notes.txt'},checks:[git('status'),git('diff','--','notes.txt'),git('diff','--staged','--','notes.txt')]},
@@ -454,9 +468,10 @@
     'card-detached':['branches','initial'], 'card-sync':['remotes','fetched'],
     'card-undo':['recovery','initial']
   };
-  const recipeLessons={unstage:['staging','edited-v3'],discard:['recovery','discard-ready'],revert:['recovery','recorded'],merge:['branches','conflicted'],detached:['branches','initial'],diverged:['remotes','fetched'],sync:['remotes','fetched']};
+  const recipeLessons={inspect:['inspect','initial'],unstage:['staging','edited-v3'],discard:['recovery','discard-ready'],revert:['recovery','recorded'],merge:['branches','conflicted'],detached:['branches','initial'],diverged:['remotes','fetched'],sync:['remotes','fetched'],protected:['remotes','initial']};
   function returnContext(search) {
     const params=new URLSearchParams(search);
+    if(['platformProvider','platformLesson','platformStep'].some(key=>params.has(key)))return null;
     if(params.getAll('learnReturn').length!==1 || params.getAll('learnStep').length!==1)return null;
     const id=params.get('learnReturn'),step=params.get('learnStep');
     return checkpoint(id,step)?{lesson:id,checkpoint:step}:null;
@@ -509,6 +524,7 @@
       for(const key of item.sources||[])if(!sources[key])errors.push('Unknown source: '+key);
       if(!item.independent?.final || !Array.isArray(item.independent?.actions))errors.push('Missing independent outcome: '+item.id);
       const steps=new Set();
+      if (!item.independent?.hint || !item.independent?.success)errors.push('Missing independent practice guidance: '+item.id);
       for(const point of item.checkpoints||[]) {
         if(steps.has(point.id))errors.push('Duplicate checkpoint: '+point.id);steps.add(point.id);
         if(!point.state || !point.observation)errors.push('Missing checkpoint evidence: '+point.id);

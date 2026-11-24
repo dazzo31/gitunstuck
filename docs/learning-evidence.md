@@ -1,5 +1,63 @@
 # Learning implementation evidence
 
+## Learning and platform training release
+
+24 November 2026. Learn Git presents three dedicated areas. The fundamentals tree contains optional setup, the six numbered lessons, and the active lesson’s checkpoints. Platform training contains seven browser lessons, a comparison reference, optional account walkthroughs, and a provider selector that stays in place while switching. Git concept illustrations has a dedicated route and retains the original illustration links.
+
+The release uses the existing Pages workflow on `main`. Browser and disposable Git checks establish how the build and examples behave. Live provider walkthroughs, learner sessions, native browser-menu zoom, and screen-reader observation remain open. Earlier branch and publication notes below are historical.
+
+## Learning and design improvement implementation
+
+24 November 2026. The [improvement plan](GITUNSTUCK_LEARNING_AND_DESIGN_IMPROVEMENT_PLAN.md) now has an implementation on the local `feat/platform-training` branch. The same checkpoint outline serves the core course, the collaboration exercise, and the other platform lessons. Platform navigation carries the selected host into the curriculum and the next lesson. A cross-track conflict exercise can return to the originating host and checkpoint after reload.
+
+All twelve supplemental platform checkpoints now provide a browser fixture and an action to take with that evidence. Instructions that require a real account are in a separate disclosure. The collaboration exercise shows a sample request diff and uses the core copyable command blocks. Core predictions appear before the worked evidence. Find a command ranks common task aliases and applies category and risk filters to searches.
+
+Chromium journeys passed on the source and built site. Focused checks covered the cross-track return, provider selection, category filters during search, and hiding lesson navigation and unrevealed answers on print. The built-page search benchmark found 20 of 20 intended cards in the first three results. The sample included six natural-language queries and fourteen command or feature queries. The first run exposed a `git rebase` ranking miss. An exact command alias now puts the dedicated reference first.
+
+The recovery follow-up places the same preflight and consequences before commands in every shared recipe view. Uncertain analyzer results label the read-only action “Inspect the repository.” Practice links from recovery guidance return to the originating card, recovery choice, or analyzer, using only a validated route identifier. Chromium checks verified card and decision returns after reload, external return rejection, unchanged recipe command text, and the analyzer round trip with private text retained only in the current page.
+
+Live provider checks, real assistive technology sessions, and learner outcome measurements remain open. The fixture results support claims about local Git and the browser examples.
+
+Learn Git now presents separate Fundamentals and Hosted Platforms entry cards before the lesson list. Chromium layout checks at 320, 390, and 1440 CSS pixels verified that the cards stack on narrow screens and stay within the viewport. Reference queries stay in the active page until the learner chooses Share search link. Previously shared query URLs still load. Changing or clearing the query removes it from the current URL. Lesson return context and filters are carried independently of the query.
+
+Independent practice now uses the same structure across both tracks. Each task supplies a starting state and observable success criteria. Hints and worked answers open independently. The platform exercises use fictional branch tips, requests, logs, or team requirements, so the learner can reason from the evidence without hosted access. Core worked answers still include the authored commands, prerequisite checks, and verification commands. Browser checks verify that opening the hint leaves the answer closed and that printing leaves unrevealed answers closed. All 14 independent exercises, including optional setup, passed a keyboard hint and reflow check at 320 CSS pixels on the built site.
+
+## Platform curriculum continuation
+
+The feature branch now includes all seven lessons and three optional account walkthroughs. Each new lesson has two checkpoints and a worked independent task. The automation lesson compares illustrative configurations that check whether the same practice file is nonempty.
+
+Build checks and focused Chromium journeys passed against source and the built artifact. The journeys cover the seven lesson entries, checkpoint navigation, provider switching and walkthrough availability. Live provider runs, account walkthrough verification and learner observation remain open. The first-slice record below describes the earlier implementation.
+
+## Platform training first slice
+
+23 November 2026. Branch `feat/platform-training`, based on `main` at `fce2456`, in a separate worktree. The existing `fix/analyzer-redos` checkout and its uncommitted changes were preserved. This implementation is local and unpublished.
+
+The new content addresses the gap between knowing Git commands and collaborating through a hosting platform. It adds `#learn/platforms`, a task-based comparison, and the five-checkpoint collaboration exercise across GitHub.com, Bitbucket Cloud, and GitLab.com. The existing optional setup and six core lessons retain their routes and order.
+
+| Plan task | First-slice status | Evidence and remaining scope |
+| --- | --- | --- |
+| PT1 | PASS for this slice | Shared outcomes, product scope, applicability conditions, official source map, and review dates are in `platform-learning.js`. Later dedicated lessons still require their own content review. |
+| PT2 | PASS | Course entry, allowlisted routes, provider switching, independent platform return context, reload, Back/Forward, and build integration. Mixed core/platform return contexts and duplicate IDs are rejected. |
+| PT3 | PASS | All five collaboration checkpoints on all three providers, prediction feedback, a changed independent task, current-revision check/approval examples, and real Git commit/push outcomes. |
+| PT4 | PENDING | Dedicated connection, review, and CI lessons. The comparison reference and illustrative review controls supply groundwork. |
+| PT5 | PENDING | Dedicated distinctive-feature exercises, three real-account walkthroughs, and the full transfer lesson. Feature scenarios and the collaboration independent task are present. |
+| PT6 | PARTIAL | First-slice automated, build, and Chromium checks passed. Whole-track validation depends on the remaining lessons. |
+| PT7 | HUMAN_PENDING | Actual learner observations and follow-up transfer sessions have not been performed. |
+
+Executed checks:
+
+- `npm test`: PASS. Existing 194 analyzer assertions, 33 recovery scenarios, all existing lesson Git outcomes and Bash/PowerShell preparation checks, plus the new platform suite.
+- `tests/test-platform-learning.js`: PASS. Provider routes, invalid routes, duplicate and mixed return contexts, reference allowlists, pure review transitions, stale check and approval evidence, permission/conflict blockers, and recommended versus required checks. Its disposable Git fixture executes the same publish and review actions displayed by the lesson, checks actual file contents, verifies two topic commits reach the bare remote, and confirms shared `main` is unchanged.
+- `npm run build:check` and `npm run build`: PASS. The new module is embedded in the self-contained artifact and included in the source fingerprint. The browser artifact check includes that same input.
+- `node tests/test-browser.cjs` against source and `dist/index.html`: PASS using the existing installed Playwright/Chromium environment. The full core journeys passed alongside the new platform journeys. Platform checks cover all 15 provider/checkpoint combinations at 390 and 1440 CSS pixels, both-theme comparison reflow and sampled text contrast, focused-heading clearance, keyboard access and focus indication, predictions, resets, recommended-check behaviour, reference filtering, provider-specific recovery return after reload, Back/Forward, and malformed links. No platform page exceptions or provider requests were observed.
+- `git diff --check`: PASS.
+
+Environment: Windows PowerShell, Node 26.12.1, Git 2.56.1.windows.1. New platform screenshots and machine-readable results are retained locally in ignored `artifacts/platform-*`; source and built platform results have separate filenames. The comparison screenshots were visually inspected in mobile/light and desktop/dark layouts. These are browser and repository results, not evidence of a real provider rule engine, hosted CI run, screen-reader session, or teaching effectiveness.
+
+The first slice introduces no service connection, credential entry, storage of answers, or browser execution of Git. Moving between checkpoints or providers restarts the illustrated answers and review requirements. The comparison cards include product prerequisites and source links; they do not rank the platforms or claim general capabilities are exclusive.
+
+The original course evidence below remains its own historical record.
+
 Goal: implement docs/learning-implementation.md. Started 6 November 2026.
 
 Publication baseline verified 9 November 2026: the original course is published at 5678788917685f2e8a5367c122a02861ebd7026f (PR #2 merge; successful Pages run 42379373047). Earlier uncommitted/unpublished statements below are historical checkpoints. The clarity follow-up C-task tracker and subsequent release evidence are at the end. Actual beginner validation remains HUMAN_PENDING.

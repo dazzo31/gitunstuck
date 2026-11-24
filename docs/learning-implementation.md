@@ -8,6 +8,8 @@ Scope of this document: a plan. Its preparation did not modify the repository or
 
 ## 1. Intended result
 
+The user requested an additional hosted-platform track on 22 November 2026 and authorised its implementation on 23 November. Its outcomes, boundaries, and phased tasks are in [the platform training plan](GITUNSTUCK_PLATFORM_TRAINING_PLAN.md). That expansion sits alongside the six core lessons defined here; the original sequence remains intact. Current implementation status and validation belong in learning-evidence.md.
+
 GitUnstuck should help someone inspect a repository, choose what to commit, work on a branch, exchange work, and recover from common mistakes. A learner should be able to explain the result of a command and perform a similar task without copying the example.
 
 Keep the three existing destinations: Fix a problem, Learn Git, and Find a command. Give Learn Git a coherent course with practical exercises and a clear route back from reference material. Improve the appearance through readable typography, spacing, restrained colour, and useful diagrams.

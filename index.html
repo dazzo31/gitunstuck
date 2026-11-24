@@ -2150,15 +2150,67 @@
     [data-destination-panel] { scroll-margin-top: 110px; }
     .secondary-path, .symptom-details, .sample-details { margin: 18px 0; }
     summary { cursor: pointer; padding: 8px 0; }
-    .learning-path { line-height: 2; padding-left: 24px; }
-    #learn.lesson-open > .learning-path, #learn.lesson-open > .hero-primer,
-    #learn.lesson-open > #learningIllustrations,
-    #learn.lesson-open > .learn-introduction, #learn.lesson-open > .concept-links-label,
-    #learn.lesson-open #fourZoneModel, #learn.lesson-open #commitGraphExplorer { display: none !important; }
+    #learn.lesson-open > .learn-introduction, #learn.illustrations-open > .learn-introduction { display: none; }
     #learningCourse { margin: 24px 0; min-width: 0; }
-    #learningIllustrations > summary { cursor: pointer; min-height: 44px; padding: 12px 0; border-top: 1px solid var(--border); font-weight: 600; }
+    #learningIllustrations { margin-block: 24px; }
+    #learningIllustrations > h3 { margin-block: 12px; font-size: 1.65rem; }
     #learningCourse > nav { max-width: 780px; }
-    .course-setup { margin: 0 0 8px; padding: 4px 0 20px; border-bottom: 1px solid var(--border); }
+    .platform-entry { margin: 28px 0; padding: 20px; border: 1px solid var(--border); border-radius: 8px; max-width: 780px; line-height: 1.65; }
+    .platform-entry h3 { font-size: 1.3rem; margin: 0 0 8px; }
+    .learn-pathways { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-block: 24px; max-width: 1180px; }
+    .learn-pathways .platform-entry { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .learn-pathways .platform-entry > p { margin-block: 0 12px; }
+    .learn-pathways .platform-entry .lesson-next { margin-block-start: auto; }
+    .search-feedback-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-feedback-actions button { min-height: 44px; }
+    @media (max-width: 768px) {
+      .learn-pathways { grid-template-columns: minmax(0,1fr); }
+      .search-feedback-bar { align-items: flex-start; flex-direction: column; gap: 8px; }
+    }
+    .platform-entry a, .platform-page a { color: var(--accent-green); text-underline-offset: 3px; }
+    .platform-page { min-width: 0; max-width: 1180px; margin-inline: auto; line-height: 1.65; }
+    .platform-page > p, .lesson-reading > p { max-inline-size: 72ch; }
+    .lesson-reading ol > li + li { margin-block-start: .6rem; }
+    .lesson-reading :is(details, fieldset) { margin-block: 1rem; min-inline-size: 0; }
+    .lesson-progress { color: var(--text-muted); font-weight: 650; }
+    .learning-transfer { margin-block: 24px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+    .learning-transfer h4 { margin-block-start: 0; }
+    .lesson-next { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid currentColor; border-radius: 6px; font-weight: 700; }
+    .lesson-outline summary { cursor: pointer; min-height: 44px; }
+    .lesson-outline summary::marker { color: var(--text-muted); }
+    .platform-review ul { padding-inline-start: 1.5rem; }
+    .recovery-preflight { margin-block: 1rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--text-muted); }
+    .recovery-preflight > h4 { margin-block-start: 0; }
+    @media print {
+      #learningCourse .lesson-layout { display: block; }
+      #learningCourse :is(.lesson-outline,.lesson-movement,.platform-switch,.lesson-next,.zone-example-controls,.platform-mode-button,.learning-prediction button) { display: none !important; }
+      #learningCourse .lesson-reading { max-width: none; }
+      #learningCourse pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
+    .platform-page h3 { font-size: 1.65rem; margin: 16px 0; }
+    .platform-page h4 { font-size: 1.15rem; margin: 20px 0 10px; }
+    .platform-page p { margin: 12px 0; }
+    .platform-switch { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    .platform-switch a { padding: 10px 14px; border: 1px solid var(--text-muted); border-radius: 6px; min-height: 44px; box-sizing: border-box; }
+    .platform-switch [aria-current="page"] { background: var(--bg-card-hover); font-weight: 700; text-decoration-thickness: 3px; }
+    .platform-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin: 18px 0; }
+    .platform-grid > section { min-width: 0; border-top: 2px solid var(--text-muted); padding-top: 12px; }
+    .platform-grid h4, .platform-grid h5 { font-size: 1.05rem; margin: 0 0 8px; }
+    .platform-page code, .platform-state dd { overflow-wrap: anywhere; }
+    .platform-comparison { padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .platform-comparison > summary, .platform-page details > summary { cursor: pointer; min-height: 44px; font-weight: 650; }
+    .platform-state { display: grid; grid-template-columns: minmax(100px,1fr) minmax(0,2fr); gap: 8px 18px; padding: 16px; background: var(--bg-card); border: 1px solid var(--border); }
+    .platform-state dt { font-weight: 650; }
+    .platform-state dd { margin: 0; }
+    .platform-review { border: 1px solid var(--border); padding: 18px; margin: 22px 0; }
+    .platform-review .zone-example-controls button { cursor: pointer; }
+    .platform-mode-button { font: inherit; color: var(--text); background: var(--bg-card); border: 1px solid var(--text-muted); border-radius: 6px; min-height: 44px; padding: 8px 12px; cursor: pointer; }
+    .platform-review [role="status"] { min-height: 1.6em; }
+    .platform-page .learning-output { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #platformTitle, #platformCheckpointTitle { scroll-margin-top: 110px; }
+    @media (max-width: 900px) { #platformTitle, #platformCheckpointTitle { scroll-margin-top: 180px; } }
+    @media (max-width: 768px) { .platform-grid { grid-template-columns: minmax(0,1fr); } }
+    .course-setup { margin: 0 0 8px; padding: 4px 0 12px; border-bottom: 1px solid var(--border); }
     .course-setup a { color: var(--accent-green); }
     .course-setup p { margin: 8px 0 0; color: var(--text-muted); }
     .course-list { padding-left: 28px; margin: 0; }
@@ -2176,6 +2228,11 @@
     .lesson-outline ol { padding-left: 22px; }
     .lesson-outline li { padding: 6px 0; }
     .lesson-outline a { display: inline-block; padding: 6px 0; }
+    .fundamentals-tree h3 { margin: 12px 0; font-size: 1.1rem; }
+    .fundamentals-tree .fundamentals-lessons { display: block; margin-block: 0; }
+    .fundamentals-tree .lesson-branch-title { display: block; padding-block: 6px; font-weight: 700; }
+    .fundamentals-tree .lesson-summary { margin: 0 0 6px; color: var(--text-muted); font-size: .85rem; }
+    .fundamentals-tree .checkpoint-branch { display: block; padding-inline-start: 18px; border-inline-start: 1px solid var(--border); }
     .lesson-outline [aria-current="step"] { font-weight: 700; text-decoration-thickness: 3px; border-inline-start: 3px solid currentColor; padding-inline-start: 8px; }
     .current-step-label { display: block; font-size: 0.8rem; color: var(--text-muted); }
     .learning-example-note { border-left: 3px solid var(--accent-green); padding-left: 14px; }
@@ -2266,14 +2323,6 @@
     a:hover { color: var(--text); }
     main p a { text-decoration: underline dotted; text-underline-offset: 4px; }
     main p a:hover { text-decoration-style: solid; }
-    .learning-path li { padding: 4px 0; }
-    .learning-path a {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      max-width: 440px; padding: 8px 12px; border: 1px solid var(--border);
-      border-radius: 6px; background: var(--bg-card); font-size: 0.9rem; line-height: 1.5;
-    }
-    .learning-path a::after { content: "\2192"; flex-shrink: 0; }
-    .learning-path a:hover { background: var(--bg-card-hover); border-color: var(--accent-green); }
     :is(a, button, input, textarea, select, summary, [tabindex="0"]):focus-visible {
       outline: 2px solid var(--accent-green); outline-offset: 3px;
     }
@@ -2513,9 +2562,9 @@
     <section id="learn" data-destination-panel="learn" aria-label="Learn Git" hidden>
 <h2 id="learnTitle" tabindex="-1">Learn Git</h2><p class="learn-introduction">Practise with plain-text files, predict what Git will do, then inspect the result.</p>
       <div id="learningCourse"></div>
-      <details id="learningIllustrations"><summary>Concept illustrations and advanced examples</summary>
-      <p class="concept-links-label">Concept illustrations and existing explanations</p>
-      <ol class="learning-path"><li><a href="#analogy-repo">Repositories and saved commits</a></li><li><a href="#analogy-staging">Choose what to stage</a></li><li><a href="#fourZoneModel">Compare Git content locations</a></li><li><a href="#commitGraphExplorer">Understand branches and merges</a></li></ol>
+      <section id="learningIllustrations" aria-labelledby="learningIllustrationsTitle" hidden>
+      <a href="#learn">All Git learning areas</a>
+      <h3 id="learningIllustrationsTitle">Git concept illustrations</h3>
 <section class="hero-primer" id="beginnerPrimer" aria-labelledby="primerHeading">
       <div class="primer-header">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
@@ -2835,7 +2884,7 @@
           </div>
         </div>
       </details>
-    </section></details></section>
+    </section></section></section>
     <section id="reference" data-destination-panel="reference" aria-label="Find a command" hidden>
       <h2>Find a command</h2><p>Search by command or task. Read the prerequisites and consequences, then open the steps when you need them.</p><div id="referenceLearningContext"></div><p id="referenceInstructions" class="reference-instructions"></p>      <!-- Quick Search -->
       <div class="search-wrapper">
@@ -2894,7 +2943,10 @@
     <!-- Search Live Feedback Bar -->
     <div id="searchFeedback" class="search-feedback-bar" style="display:none;" aria-live="polite">
       <span id="searchFeedbackText"></span>
-      <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear active search">✕ Clear</button>
+      <div class="search-feedback-actions">
+        <button type="button" id="shareSearchBtn" class="clear-search-btn">Share search link</button>
+        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear active search">✕ Clear</button>
+      </div>
     </div>
 
     <!-- STANDARDIZED COMMAND & WORKFLOW CARDS GRID -->
@@ -3039,6 +3091,7 @@
         </div>
 
         <!-- 3-Way Host Selector -->
+        <p><a href="#learn/platforms">Practise collaboration on GitHub, Bitbucket and GitLab</a></p>
         <div class="forge-host-selector" role="tablist" aria-label="Select Cloud Host Platform">
           <button class="forge-host-btn active" data-forge="github" role="tab" aria-selected="true">
             <svg class="tota-icon tota-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub
@@ -3292,6 +3345,7 @@ jobs:
 
   <script src="recovery.js"></script>
   <script src="learning.js"></script>
+  <script src="platform-learning.js"></script>
   <script>
     // Storage Safety Helpers (with strict value validation)
     function safeStorageGet(key, defaultVal, allowedValues) {
@@ -3392,15 +3446,15 @@ jobs:
     function renderRecoveryRecipe(key, showTitle = true, { compact = false, common = true, source = true } = {}) {
       const r = GitRecovery.recipes[key];
       if (!r) return '';
-      const steps = `<h4>Steps</h4><ol class="recovery-steps">${r.steps.map(step => `<li><p>${h(step.text)}</p><div class="snippet-block"><div class="snippet-header"><span>Commands for this step</span><button type="button" class="copy-btn" onclick="copySnippet(this)" aria-label="Copy commands for this step">Copy</button></div><pre class="code-content"><code>${highlightCodeText(step.code)}</code></pre></div></li>`).join('')}</ol>`;
+      const steps = `<h4>${key==='inspect'?'Inspect the repository':'Steps'}</h4><ol class="recovery-steps">${r.steps.map(step => `<li><p>${h(step.text)}</p><div class="snippet-block"><div class="snippet-header"><span>Commands for this step</span><button type="button" class="copy-btn" onclick="copySnippet(this)" aria-label="Copy commands for this step">Copy</button></div><pre class="code-content"><code>${highlightCodeText(step.code)}</code></pre></div></li>`).join('')}</ol>`;
       const changes = `<h4>What changes</h4><p>${h(r.effect)}</p>`;
       const verification = `<h4>Confirm it worked</h4><p>${h(r.verify)}</p><h4>If it didn’t work</h4><p>${h(r.failure)}</p>`;
       return `<div class="recovery-recipe${compact ? ' recipe-compact' : ''}" data-recipe="${key}">
         ${showTitle ? `<h3>${h(r.title)}</h3>` : ''}
         <p class="recipe-risk"><strong>Command consequences:</strong> ${h(r.risk)}</p>
         <h4>What this means</h4><p>${h(r.means)}</p>
-        <h4>Check before continuing</h4><p>${h(r.checks)}</p>${common ? `<p class="execution-instructions">${h(GitRecovery.stop)}</p>` : ''}
-        ${compact ? `${changes}<details class="recipe-details"><summary>Show steps and verification</summary>${steps}${verification}</details>` : `${steps}${changes}${verification}`}
+        <div class="recovery-preflight"><h4>Check before continuing</h4><p>${h(r.checks)}</p>${common ? `<p class="execution-instructions">${h(GitRecovery.stop)}</p>` : ''}${changes}</div>
+        ${compact ? `<details class="recipe-details"><summary>Show steps and verification</summary>${steps}${verification}</details>` : `${steps}${verification}`}
         ${source ? `<div class="card-source"><a href="${r.source}" target="_blank" rel="noopener noreferrer">Official documentation</a></div>` : ''}
         ${typeof GitLearning!=='undefined'&&GitLearning.recipeLessons[key]?`<p class="recipe-learning-link"><a href="#learn/${h(GitLearning.recipeLessons[key][0])}/${h(GitLearning.recipeLessons[key][1])}">Practise: ${h(GitLearning.lesson(GitLearning.recipeLessons[key][0]).title)}</a></p>`:''}
       </div>`;
@@ -3738,12 +3792,21 @@ jobs:
     // 3. Active Filter & Card Search Logic
     let activeFilter = 'all';
     let activeRiskFilter = 'all';
+    const referenceAliases = {
+      'card-undo': ['undo last commit keep files', 'undo a local edit'],
+      'card-sync': ['inspect incoming changes', 'fetch without merge', 'update from remote'],
+      'card-stage': ['choose what to commit', 'check staged files'],
+      'card-forge-troubleshoot': ['push rejected', 'protected branch', 'authentication failed'],
+      'card-reflog': ['recover lost commit', 'find deleted branch'],
+      'card-rebase': ['git rebase', 'interactive rebase']
+    };
 
     function filterCards() {
       const query = (searchInput && searchInput.value ? searchInput.value : '').toLowerCase().trim();
       const currentMode = htmlElem.getAttribute('data-view') || 'beginner';
       const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
       let visibleCount = 0;
+      const ranked = [];
 
       if (queryTokens.length > 0) {
         document.body.classList.add('is-searching');
@@ -3765,11 +3828,16 @@ jobs:
           return;
         }
 
-        const matchesCategory = (queryTokens.length > 0 || activeFilter === 'all' || category === activeFilter);
-        const matchesRisk = (queryTokens.length > 0 || activeRiskFilter === 'all' || cardRisk === activeRiskFilter);
+        const matchesCategory = activeFilter === 'all' || category === activeFilter;
+        const matchesRisk = activeRiskFilter === 'all' || cardRisk === activeRiskFilter;
 
-        const cardSearchText = `${title} ${keywords} ${content}`;
-        const matchesQuery = queryTokens.length === 0 || queryTokens.every(token => cardSearchText.includes(token));
+        const aliases = referenceAliases[card.id] || [];
+        const terms = `${title} ${keywords} ${aliases.join(' ')}`;
+        const cardSearchText = `${terms} ${content}`;
+        const matchesQuery = queryTokens.every(token => cardSearchText.includes(token));
+        const weight = !query ? 0 : title === query || aliases.includes(query) ? 3
+          : terms.includes(query) ? 2 : queryTokens.every(token => terms.includes(token)) ? 1 : 0;
+        ranked.push({card,weight});
 
         if (matchesCategory && matchesRisk && matchesQuery) {
           card.style.display = 'flex';
@@ -3778,6 +3846,10 @@ jobs:
           card.style.display = 'none';
         }
       });
+      // Keep DOM and keyboard order aligned with ranking. The static NodeList retains the original order.
+      const grid=document.getElementById('cardsGrid');
+      const ordered=ranked.filter(({card})=>card.parentElement===grid).sort((a,b)=>b.weight-a.weight).map(({card})=>card);
+      if(grid && ordered.some((card,index)=>card!==grid.children[index]))grid.append(...ordered);
 
       if (noResultsElem) {
         noResultsElem.style.display = visibleCount === 0 ? 'block' : 'none';
@@ -3939,8 +4011,8 @@ jobs:
     if (searchInput) {
       searchInput.addEventListener('input', () => {
         setDestination('reference');
-        navigateHash('#reference');
-        updateReferenceUrl();
+        if(location.hash!=='#reference')navigateHash('#reference');
+        updateReferenceUrl({clearQuery:true});
         filterCards();
       });
     }
@@ -3949,11 +4021,17 @@ jobs:
       clearSearchBtn.addEventListener('click', () => {
         if (searchInput) {
           searchInput.value = '';
+          updateReferenceUrl({clearQuery:true});
           filterCards();
           searchInput.focus();
         }
       });
     }
+    document.getElementById('shareSearchBtn')?.addEventListener('click',event=>{
+      if(!searchInput?.value.trim())return;
+      updateReferenceUrl({shareQuery:true});
+      copyTextToClipboard(location.href,event.currentTarget,'Link copied','Search link copied. It includes the current search text.');
+    });
 
     window.addEventListener('keydown', (e) => {
       const isInputFocused = document.activeElement &&
@@ -4137,14 +4215,35 @@ jobs:
     let printDisclosures=[];
     window.addEventListener('beforeprint',()=>{
       if(printDisclosures.length)return;
-      printDisclosures=[...document.querySelectorAll('[data-destination-panel]:not([hidden]) details')].map(element=>({element,open:element.open}));
+      printDisclosures=[...document.querySelectorAll('[data-destination-panel]:not([hidden]) details')]
+        .filter(element=>!element.closest('#learn') || element.matches('.learning-setup'))
+        .map(element=>({element,open:element.open}));
       printDisclosures.forEach(({element})=>{element.open=true;});
     });
     window.addEventListener('afterprint',()=>{printDisclosures.forEach(({element,open})=>{element.open=open;});printDisclosures=[];});
     document.getElementById('mainContent')?.addEventListener('click',event=>{
       const link=event.target.closest('.recipe-learning-link a');if(!link)return;
-      event.preventDefault();navigateHash(link.getAttribute('href'),'');handleHashRoute();
+      event.preventDefault();
+      const card=link.closest('.card');
+      const current=location.hash.slice(1);
+      const origin=link.closest('#analyzerResultPanel')?'fix'
+        : recoveryPracticeDestination(current)?current:card?.id;
+      const search=recoveryPracticeDestination(origin)?'?'+new URLSearchParams({practiceFrom:origin}):'';
+      navigateHash(link.getAttribute('href'),search);handleHashRoute();
     });
+    function recoveryPracticeDestination(id) {
+      if (!id) return null;
+      if (id==='fix') return '#fix';
+      if (/^undo-[a-z-]+$/.test(id) && Object.hasOwn(undoRecipeKeys,id.slice(5))) return '#'+id;
+      if (/^forge-(github|gitlab|bitbucket)\/(protected-branch|auth|secret|fork)$/.test(id)) return '#'+id;
+      if (/^card-[a-z-]+$/.test(id) && document.getElementById(id)?.matches('.card')) return '#'+id;
+      return null;
+    }
+    function recoveryPracticeReturn() {
+      const origins=new URLSearchParams(location.search).getAll('practiceFrom');
+      const target=origins.length===1?recoveryPracticeDestination(origins[0]):null;
+      return target?`<p><a data-platform-link href="${h(target)}">Return to recovery guidance</a></p>`:'';
+    }
 
     // 8b. Variable Customizer & Git Syntax Toggle Controller
     function convertModernToLegacy(text) {
@@ -4674,20 +4773,23 @@ jobs:
             const end = searchInput.selectionEnd;
             const val = searchInput.value;
             searchInput.value = val.slice(0, start) + clean.trim() + val.slice(end);
-            filterCards();
+            searchInput.dispatchEvent(new Event('input', {bubbles:true}));
           }
         }
       });
     }
 
-    function updateReferenceUrl() {
+    function updateReferenceUrl({shareQuery=false,clearQuery=false} = {}) {
       if (routing || !window.history) return;
       const params = new URLSearchParams();
-      if (searchInput && searchInput.value) params.set('q', searchInput.value);
+      const currentQuery=searchInput?.value;
+      const sharedQuery=new URLSearchParams(location.search).get('q');
+      if (currentQuery && !clearQuery && (shareQuery || currentQuery===sharedQuery)) params.set('q', currentQuery);
       if (activeFilter !== 'all') params.set('category', activeFilter);
       if (activeRiskFilter !== 'all') params.set('risk', activeRiskFilter);
       const context=GitLearning.returnContext(window.location.search||'');
       if(context){params.set('learnReturn',context.lesson);params.set('learnStep',context.checkpoint);}
+      appendPlatformReturn(params);
       window.history.replaceState(null, '', window.location.pathname + (params.size ? '?' + params : '') + '#reference');
       lastHandledUrl = null;
     }
@@ -4710,6 +4812,7 @@ jobs:
         const target=document.getElementById(hash.slice(1));
         const reference=hash==='#reference'||target?.closest('[data-destination-panel]')?.id==='reference'||/^#forge-(github|gitlab|bitbucket)(\/(protected-branch|auth|secret|fork))?$/.test(hash);
         const params=new URLSearchParams();if(context&&reference){params.set('learnReturn',context.lesson);params.set('learnStep',context.checkpoint);}
+        if(reference)appendPlatformReturn(params);
         search=params.size?'?'+params.toString():'';
       }
       if (window.location.hash !== hash || (window.location.search||'')!==search) {
@@ -4719,6 +4822,11 @@ jobs:
     }
     function renderReferenceLearningContext() {
       const panel=document.getElementById('referenceLearningContext');if(!panel)return;
+      const platform=GitPlatforms.returnContext(window.location.search||'');
+      if(platform) {
+        panel.innerHTML=platformReturnLink(platform);
+        return;
+      }
       const context=GitLearning.returnContext(window.location.search||'');
       if(context) {
         const item=GitLearning.lesson(context.lesson),point=GitLearning.checkpoint(context.lesson,context.checkpoint);
@@ -4727,6 +4835,13 @@ jobs:
         const related=GitLearning.relatedLessons[(window.location.hash||'').slice(1)];
         panel.innerHTML=related?`<p><a data-learning-return href="#learn/${h(related[0])}/${h(related[1])}">Practise: ${h(GitLearning.lesson(related[0]).title)}</a></p>`:'<p><a data-learning-return href="#learn">Explore the practical Git lessons</a></p>';
       }
+    }
+    function platformReturnLink(context) {
+      const url=GitPlatforms.lessonPath(context.provider,context.lesson,context.checkpoint);
+      const title=context.lesson==='collaboration'
+        ? GitPlatforms.checkpoint(context.checkpoint).title
+        : GitPlatforms.lessons.find(lesson=>lesson.id===context.lesson).steps[Number(context.checkpoint)-1][0];
+      return `<p><a data-learning-return data-platform-return href="${h(url)}">Return to ${h(GitPlatforms.provider(context.provider).name)} practice: ${h(title)}</a></p>`;
     }
     document.getElementById('referenceLearningContext')?.addEventListener('click',event=>{
       const link=event.target.closest('[data-learning-return]');if(!link)return;
@@ -4789,6 +4904,207 @@ jobs:
       const before=GitLearning.graph(item.id,item.checkpoints[position-1].id);
       return `<p>Before and after this checkpoint’s actions. Arrows point to parents; labels identify example commits rather than object IDs. Scroll a graph sideways if needed.</p><div class="learning-graph-pair">${learningGraphFigure(before,'Before these actions','before',false)}${learningGraphFigure(after,'After these actions','after',true)}</div>`;
     }
+    function appendPlatformReturn(params) {
+      const context=GitPlatforms.returnContext(window.location.search||'');
+      if(context){params.set('platformProvider',context.provider);params.set('platformLesson',context.lesson);params.set('platformStep',context.checkpoint);}
+    }
+    function platformSource(entry) {
+      return `<a href="${h(entry.url)}" target="_blank" rel="noopener noreferrer">${h(entry.label)}</a>`;
+    }
+    function learningPathways(start) {
+      return `<div class="learn-pathways">
+        <section class="platform-entry fundamentals-entry" aria-labelledby="fundamentalsEntryTitle">
+          <h3 id="fundamentalsEntryTitle">Git fundamentals</h3>
+          <p>Practise inspecting changes, choosing what to commit, and recovering work. Start here if you are new to Git.</p>
+          <a class="lesson-next" data-platform-link href="#learn/${h(start.id)}/${h(start.checkpoints[0].id)}">Start Git fundamentals</a>
+        </section>
+        <section class="platform-entry hosted-entry" aria-labelledby="platformEntryTitle">
+          <h3 id="platformEntryTitle">GitHub, Bitbucket and GitLab</h3>
+          <p>Already comfortable with commits and branches? Practise opening requests, reviewing changes, and reading automated checks across three hosts.</p>
+          <a class="lesson-next" data-platform-link href="#learn/platforms">Explore platform training</a>
+        </section>
+        <section class="platform-entry" aria-labelledby="illustrationsEntryTitle">
+          <h3 id="illustrationsEntryTitle">Git concept illustrations</h3>
+          <p>Explore commits, staging, branches, and merges with diagrams and interactive examples.</p>
+          <a class="lesson-next" data-platform-link href="#learningIllustrations">Explore the illustrations</a>
+        </section>
+      </div>`;
+    }
+    function platformPicker(step) {
+      return `<nav class="platform-switch" aria-label="Choose a platform for this checkpoint">${GitPlatforms.providerIds.map(id=>`<a data-platform-link href="${h(GitPlatforms.lessonUrl(id,step))}">${h(GitPlatforms.provider(id).name)}</a>`).join('')}</nav>`;
+    }
+    let platformReview = null;
+    function platformReviewMarkup(state) {
+      const status=GitPlatforms.mergeStatus(state);
+      return `<dl class="platform-state"><dt>Request</dt><dd>${h(state.request)}</dd><dt>Latest revision</dt><dd>${h(state.revision)}</dd><dt>Latest check</dt><dd>${h(state.check.status)} for ${h(state.check.revision)}</dd><dt>Review</dt><dd>${state.approval?'Approval for '+h(state.approval.revision):'No approval'}</dd><dt>Permission</dt><dd>${state.canMerge?'May merge if requirements are met':'Cannot merge'}</dd></dl>
+        ${state.request==='merged'?'<p>The example change is merged.</p>':status.blockers.length?`<p><strong>Blocks this example merge:</strong></p><ul>${status.blockers.map(text=>`<li>${h(text)}</li>`).join('')}</ul>`:state.request==='open'?'<p><strong>Ready under this example policy.</strong></p>':''}
+        ${status.warnings.length?`<p><strong>Recommended checks still unresolved:</strong></p><ul>${status.warnings.map(text=>`<li>${h(text)}</li>`).join('')}</ul>`:''}`;
+    }
+    function lessonOutline(home, label, steps, current) {
+      return `<nav class="lesson-outline" aria-label="Lesson checkpoints">
+        <a data-platform-link href="${h(home)}">${h(label)}</a>
+        <details open><summary>Checkpoints</summary><ol>${steps.map(step=>`<li><a href="${h(step.url)}" ${step.url===current?'aria-current="step"':''}>${h(step.title)}${step.url===current?'<span class="current-step-label" aria-hidden="true">Current checkpoint</span>':''}</a></li>`).join('')}</ol></details>
+      </nav>`;
+    }
+    function fundamentalsTree(active, checkpoint) {
+      function branch(lesson) {
+        const base=`#learn/${h(lesson.id)}/`;
+        const title=h(lesson.title+(lesson.optional?' (optional)':''));
+        const current=active.id===lesson.id;
+        return `${current?`<span class="lesson-branch-title" aria-current="true">${title}</span>`:`<a href="${base}${h(lesson.checkpoints[0].id)}">${title}</a>`}
+          <p class="lesson-summary">${h(lesson.summary||lesson.outcome)}</p>
+          ${current?`<ol class="checkpoint-branch" aria-label="${h(lesson.title)} checkpoints">${lesson.checkpoints.map(step=>`<li><a href="${base}${h(step.id)}" ${step.id===checkpoint.id?'aria-current="step"':''}>${h(step.title)}${step.id===checkpoint.id?'<span class="current-step-label" aria-hidden="true">Current checkpoint</span>':''}</a></li>`).join('')}</ol>`:''}`;
+      }
+      const setup=GitLearning.lessons.find(lesson=>lesson.optional);
+      return `<nav class="lesson-outline fundamentals-tree" aria-labelledby="fundamentalsTreeTitle">
+        <a data-platform-link href="#learn">All Git lessons</a>
+        <h3 id="fundamentalsTreeTitle">Git fundamentals</h3>
+        <div class="course-setup">${branch(setup)}</div>
+        <ol class="fundamentals-lessons">${GitLearning.lessons.filter(lesson=>!lesson.optional).map(lesson=>`<li>${branch(lesson)}</li>`).join('')}</ol>
+      </nav>`;
+    }
+    function collaborationDiff(position, lesson) {
+      if(position<2 || position>3)return '';
+      const current=position===2?lesson.changedContent:lesson.reviewedContent;
+      return `<figure><figcaption>Example request diff for notes.txt</figcaption><pre class="learning-output"><code>-${h(lesson.initialContent.trim())}
++${h(current.trim())}</code></pre></figure>`;
+    }
+    let lastPlatform = 'github';
+    function nextPlatformLesson(lesson, provider) {
+      const platformMenu=GitPlatforms.curriculum;
+      const next=platformMenu[platformMenu.indexOf(lesson)+1];
+      if(!next) return '<p><a data-platform-link href="#learn/platforms">Back to platform lessons</a></p>';
+      const url=next===GitPlatforms.collaboration?GitPlatforms.lessonUrl(provider):GitPlatforms.extraUrl(provider,next.id);
+      return `<p><a class="lesson-next" data-platform-link href="${h(url)}">Next lesson: ${h(next.title)}</a></p>`;
+    }
+    function independentPractice({title,task,evidence,hint,success,answer,answerLabel='Worked answer'}, workedSteps='') {
+      return `<section class="learning-transfer">
+        <h4>${h(title)}</h4>
+        <p>${h(task)}</p>
+        ${evidence?`<p><strong>Starting evidence</strong></p><p>${h(evidence)}</p>`:''}
+        <details class="practice-hint"><summary>Show a hint</summary><p>${h(hint)}</p></details>
+        <p><strong>Check your work.</strong> ${h(success)}</p>
+        <details class="practice-answer"><summary>${h(answerLabel)}</summary><p>${h(answer)}</p>${workedSteps}</details>
+      </section>`;
+    }
+    function renderExtraPlatformLesson(container, route) {
+      const lesson=GitPlatforms.lessons.find(item=>item.id===route.lesson);
+      const host=GitPlatforms.provider(route.provider);
+      const [title,question,answer]=lesson.steps[route.step-1];
+      const url=(id,step)=>GitPlatforms.extraUrl(id,lesson.id,step);
+      const [evidence, action]=GitPlatforms.fixtures[lesson.id][route.step-1];
+      const steps=lesson.steps.map(([title],index)=>({title,url:url(host.id,index+1)}));
+      const context={
+        'git-and-hosting': 'On '+host.name+', the review object is a '+host.request+'.',
+        connect:host.ownership,
+        review:host.policy,
+        automation:host.automation+' reads the example in '+host.config+'.',
+        features:host.feature.text+' Needs: '+host.feature.prerequisite,
+        transfer:'This platform calls the destination the '+host.destination+'.'
+      };
+      container.innerHTML=`<div class="lesson-layout platform-page">
+        ${lessonOutline('#learn/platforms','All platform lessons',steps,url(host.id,route.step))}
+        <article class="lesson-reading">
+        <h3>${h(lesson.title)}</h3>
+        <nav class="platform-switch" aria-label="Choose a platform">${GitPlatforms.providerIds.map(id=>`<a data-platform-link href="${h(url(id,route.step))}" ${id===host.id?'aria-current="page"':''}>${h(GitPlatforms.provider(id).name)}</a>`).join('')}</nav>
+        <h4 id="platformCheckpointTitle" tabindex="-1">${h(title)}</h4>
+        <p class="lesson-progress">Checkpoint ${route.step} of ${lesson.steps.length}</p>
+        <p>${h(context[lesson.id])}</p>
+        ${lesson.id==='automation'?`<pre class="learning-output"><code>${h(GitPlatforms.ciExamples[host.id])}</code></pre>`:''}
+        <h4>Browser example</h4>
+        <pre class="learning-output"><code>${h(evidence)}</code></pre>
+        <p>${h(action)}</p>
+        <p><strong>Try it:</strong> ${h(question)}</p>
+        <details><summary>Check your reasoning</summary><p>${h(answer)}</p></details>
+        <details><summary>Optional practice on your account</summary>
+        <p>Use a disposable repository and the selected host’s setup instructions.</p>
+        <ol>${GitPlatforms.instructions[lesson.id][route.step-1].map(instruction=>`<li>${instruction.split('`').map((part,index)=>index%2?`<code>${h(part)}</code>`:h(part)).join('')}</li>`).join('')}</ol>
+        ${lesson.id==='features'?`<p>${h(GitPlatforms.featurePractice[host.id])}</p>`:''}
+        </details>
+        ${lesson.id==='review'&&route.step===2?`<p><a data-platform-reference href="${h(GitPlatforms.contextQuery(host.id,lesson.id,route.step))}#learn/branches/conflicted">Follow the Git conflict resolution exercise</a></p>`:''}
+        ${lesson.id==='features'?`<p>${h(host.feature.task)}</p>`:''}
+        ${route.step===lesson.steps.length?independentPractice({title:'Independent practice',task:lesson.task,answer:lesson.answer,...GitPlatforms.independentPractice[lesson.id]}):''}
+        <nav class="lesson-movement" aria-label="Lesson checkpoints"><a data-platform-link href="${h(url(host.id,route.step===1?2:1))}">${route.step===1?'Next: '+h(lesson.steps[1][0]):'Previous: '+h(lesson.steps[0][0])}</a></nav>
+        ${route.step===2?nextPlatformLesson(lesson,host.id):''}
+        <p>${platformSource(host.sources[lesson.source])}</p>
+      </article></div>`;
+    }
+    function platformCurriculum() {
+      return `<h4>All seven lessons</h4><ol class="course-list">${GitPlatforms.curriculum.map(item=>{
+        const url=item===GitPlatforms.collaboration?GitPlatforms.lessonUrl(lastPlatform):GitPlatforms.extraUrl(lastPlatform,item.id);
+        return `<li><a data-platform-link href="${h(url)}">${h(item.title)}</a></li>`;
+      }).join('')}</ol>
+      <h4>Optional practice on your account</h4>
+      ${GitPlatforms.providerIds.map(id=>{
+        const host=GitPlatforms.provider(id);
+        return `<details><summary>${h(host.name)} practice walkthrough</summary><p>Use an account with permission to create a repository. Choose a disposable private repository or project and initialise it with a README. Use only practice text. To rehearse another person’s review, invite an authorised collaborator or use the browser exercise.</p>
+        <ol><li>Copy the clone URL from the new repository. Clone into a fresh folder using the host’s instructions for HTTPS or SSH. Keep credentials out of the command and URL.</li><li>In the clone, confirm the directory, remote URL and default branch with <code>git status</code>, <code>git remote -v</code> and <code>git branch --show-current</code>.</li><li>Run <code>git switch -c docs/clarify-note</code>. Add a short sentence to <code>notes.txt</code>, then run <code>git add -- notes.txt</code>, <code>git diff --staged</code> and <code>git commit -m "Add a meeting note"</code>.</li><li>After confirming the clone’s remote is named origin and points to the practice repository, run <code>git push -u origin docs/clarify-note</code>.</li><li>Open a ${h(host.request)} from docs/clarify-note into the verified default branch as the ${h(host.destination)}. Confirm the diff shows the intended file. Invite review if available. Merge only when your role and the configured policy permit it, and verify the file on the destination branch.</li></ol>
+        <p>${platformSource(host.sources.review)}</p></details>`;
+      }).join('')}`;
+    }
+    function renderPlatformLearning(hash) {
+      const route=GitPlatforms.route(hash),container=document.getElementById('learningCourse');
+      document.getElementById('learn').classList.toggle('lesson-open',['lesson','extra'].includes(route.view));
+      if(route.provider)lastPlatform=route.provider;
+      platformReview=null;
+      if(route.view==='extra') {
+        renderExtraPlatformLesson(container,route);
+        return;
+      }
+      if(route.view==='index') {
+        container.innerHTML=`<article class="platform-page"><a data-platform-link href="#learn">All Git lessons</a><h3 id="platformTitle" tabindex="-1">GitHub, Bitbucket and GitLab</h3>${!route.valid?'<p role="status">That platform or checkpoint is unavailable. Choose a platform below.</p>':''}<p>Git records your files and history. A hosting platform adds collaboration, access controls, and automation around the repository.</p><p>Practise publishing a branch, opening a review request, responding to feedback, and checking whether a change can merge. This browser example needs no account or terminal.</p><p><strong>Before you start:</strong> understand commits, branches, and remotes. <a href="#learn/remotes/initial">Practise Git remotes</a> if those ideas are new.</p><h4>Start the collaboration exercise</h4><p>Choose the platform you want to practise. You can switch at any checkpoint.</p>${platformPicker('inspect')}<p><a data-platform-link href="#learn/platforms/compare">Compare the platforms</a></p><details><summary>I know one platform already</summary><p>Choose a different platform below. At the final checkpoint, try the changed task before opening its worked answer.</p>${platformPicker('open-request')}</details><p>The examples use GitHub.com, Bitbucket Cloud, and GitLab.com. Self-managed installations and team policies can differ.</p></article>`;
+        container.querySelector('article').insertAdjacentHTML('beforeend',platformCurriculum());
+        return;
+      }
+      if(route.view==='compare') {
+        container.innerHTML=`<article class="platform-page"><a data-platform-link href="#learn/platforms">Platform training</a><h3 id="platformTitle" tabindex="-1">Compare GitHub, Bitbucket and GitLab</h3><p>Files, staging, commits, branches, and the roles of Git commands carry across all three hosts. Review objects, permissions, and automation are configured by the platform.</p><p>These are useful correspondences. Check access for the specific operation; role names and product plans do not map exactly.</p>${GitPlatforms.comparison.map(row=>`<details class="platform-comparison" ${row.id==='review'?'open':''}><summary>${h(row.title)}</summary><p><strong>What stays the same:</strong> ${h(row.shared)}</p><div class="platform-grid">${GitPlatforms.providerIds.map(id=>`<section><h4>${h(GitPlatforms.provider(id).name)}</h4><p>${h(row.values[id])}</p>${platformSource(GitPlatforms.provider(id).sources[row.id])}</section>`).join('')}</div><p><strong>What to check:</strong> ${h(row.check)}</p></details>`).join('')}<h4>Distinctive tools to recognise</h4><p>These examples show useful product capabilities. Similar goals can be achieved on other platforms with different tools or integrations.</p><div class="platform-grid">${GitPlatforms.providerIds.map(id=>{const item=GitPlatforms.provider(id);return `<section><h5>${h(item.name)}: ${h(item.feature.title)}</h5><p>${h(item.feature.text)}</p><p><strong>Needs:</strong> ${h(item.feature.prerequisite)}</p><p>${h(item.feature.task)}</p>${platformSource(item.sources.feature)}</section>`;}).join('')}</div><h4>Try the same workflow</h4>${platformPicker('inspect')}<p>Platform guidance reviewed 23 November 2026. Availability depends on product, plan, permissions, and configuration.</p></article>`;
+        return;
+      }
+      const item=GitPlatforms.collaboration,point=GitPlatforms.checkpoint(route.checkpoint),host=GitPlatforms.provider(route.provider),position=item.checkpoints.indexOf(point);
+      const requestExists=position>=2,revision=position>=3?'c2':position>=1?'c1':'c0';
+      const reference=point.id==='readiness'?'forge-'+host.id+'/protected-branch':point.reference;
+      const picker=platformPicker(point.id);
+      container.innerHTML=`<div class="lesson-layout platform-page">${lessonOutline('#learn/platforms','All platform lessons',item.checkpoints.map(step=>({title:step.title,url:GitPlatforms.lessonUrl(host.id,step.id)})),GitPlatforms.lessonUrl(host.id,point.id))}<article class="lesson-reading"><h3>${h(item.title)}</h3><p class="learning-example-note"><strong>Browser example.</strong> Controls change only the illustration. This page cannot inspect or grade your repository or account.</p>${picker}<p><strong>Product:</strong> ${h(host.product)}. ${h(item.prerequisites)}</p><h4 id="platformCheckpointTitle" tabindex="-1">${h(point.title)}</h4><p>Checkpoint ${position+1} of ${item.checkpoints.length}</p><p>${h(point.instruction)}</p><dl class="platform-state"><dt>Repository</dt><dd>Example meeting-notes, remote origin</dd><dt>Shared main</dt><dd>c0</dd><dt>Topic branch</dt><dd>${position>=1?h(item.sourceBranch)+' at '+revision:'Not created'}</dd><dt>${h(host.request)}</dt><dd>${requestExists?'Open: '+h(item.sourceBranch)+' into '+h(item.targetBranch):'Not opened'}</dd></dl><p><strong>${h(host.name)}:</strong> ${h(host.steps[point.id])}</p>
+        ${point.commands.length?`<h4>How to do it</h4><details open><summary>Git commands and edits for this checkpoint</summary><p>These actions assume the prepared example repository and its checked origin. Browser navigation does not run them. Use <a href="#learn/remotes/initial">the remotes lesson</a> for fresh local practice.</p>${point.commands.map(action=>action.kind==='edit'?learningEdits([action]):learningCommands([action],'Run in the practice terminal')).join('')}</details>`:''}
+        ${collaborationDiff(position,item)}<p><strong>Expected observation:</strong> ${h(point.observation)}</p><details><summary>Compare this step</summary><div class="platform-grid">${GitPlatforms.providerIds.map(id=>`<section><h5>${h(GitPlatforms.provider(id).name)}</h5><p>${h(GitPlatforms.provider(id).steps[point.id])}</p>${platformSource(GitPlatforms.provider(id).sources.review)}</section>`).join('')}</div></details>
+        ${point.prediction?`<fieldset class="learning-prediction"><legend>${h(point.prediction.question)}</legend>${point.prediction.choices.map(choice=>`<button type="button" data-platform-answer="${h(choice.id)}">${h(choice.text)}</button>`).join('')}<p id="platformFeedback" role="status" aria-live="polite"></p></fieldset>`:''}
+        ${point.id==='readiness'?`<section class="platform-review" aria-labelledby="platformReviewTitle"><h4 id="platformReviewTitle">Try the example merge requirements</h4><p id="platformPolicy">Example policy: a successful check and an independent approval for the latest revision are required. The acting user has merge permission and there are no conflicts.</p><p>${h(host.policyScope)}</p><div id="platformReviewState"></div><div class="zone-example-controls"><button type="button" data-platform-action="check-passed">Pass the latest check in this example</button><button type="button" data-platform-action="approve">Approve the latest revision in this example</button><button type="button" data-platform-action="merge">Try the example merge</button><button type="button" data-platform-action="reset">Restart these checks</button></div>${host.id==='bitbucket'?'<button class="platform-mode-button" type="button" data-platform-action="policy">Compare recommended checks</button>':''}<p id="platformReviewFeedback" role="status" aria-live="polite"></p><p>${platformSource(host.sources.policy)}</p></section>${independentPractice({...item.independent,...GitPlatforms.independentPractice.collaboration,answerLabel:'Worked answer and verification'})}`:''}
+        <nav class="lesson-movement" aria-label="Move through the platform example">${position>0?`<a data-platform-link href="${h(GitPlatforms.lessonUrl(host.id,item.checkpoints[position-1].id))}">Previous: ${h(item.checkpoints[position-1].title)}</a>`:''}${position<item.checkpoints.length-1?`<a data-platform-link href="${h(GitPlatforms.lessonUrl(host.id,item.checkpoints[position+1].id))}">Next: ${h(item.checkpoints[position+1].title)}</a>`:''}</nav><p><a data-platform-reference href="${h(GitPlatforms.referenceUrl(reference,host.id,point.id))}">Related ${point.id==='readiness'?'provider recovery guidance':'Git reference'}</a></p>${position===item.checkpoints.length-1?nextPlatformLesson(item,host.id):''}<p>${platformSource(host.sources.review)} · Guidance reviewed ${h(host.sources.review.lastReviewed)}.</p></article></div>`;
+      container.querySelector(`.platform-switch a[href="${GitPlatforms.lessonUrl(host.id,point.id)}"]`).setAttribute('aria-current','page');
+      if(point.id==='readiness'){
+        container.querySelector('.platform-state').innerHTML=`<dt>Source branch</dt><dd>${h(item.sourceBranch)}</dd><dt>${h(host.destination)}</dt><dd>${h(item.targetBranch)}</dd>`;
+        platformReview=GitPlatforms.createReview(host.id);document.getElementById('platformReviewState').innerHTML=platformReviewMarkup(platformReview);
+      }
+    }
+    document.getElementById('learningCourse')?.addEventListener('click',event=>{
+      const link=event.target.closest('[data-platform-link], [data-platform-reference], [data-platform-return]');
+      if(link){
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        const url=new URL(link.href);
+        const selector=link.closest('.platform-switch');
+        const current=GitPlatforms.route(location.hash);
+        const next=GitPlatforms.route(url.hash);
+        const sameCheckpoint=selector && current.provider && current.lesson===next.lesson
+          && current.checkpoint===next.checkpoint && current.step===next.step;
+        const selectorTop=sameCheckpoint?selector.getBoundingClientRect().top:null;
+        navigateHash(url.hash,link.hasAttribute('data-platform-reference')?url.search:'');
+        handleHashRoute(null,selectorTop);
+        return;
+      }
+      const route=GitPlatforms.route(window.location.hash);if(route.view!=='lesson')return;
+      const button=event.target.closest('button');if(!button)return;
+      if(button.dataset.platformAnswer){const choice=GitPlatforms.checkpoint(route.checkpoint).prediction?.choices.find(item=>item.id===button.dataset.platformAnswer);if(choice)document.getElementById('platformFeedback').textContent=choice.feedback;}
+      const action=button.dataset.platformAction;if(!action||!platformReview)return;
+      let message='';
+      if(action==='reset') { platformReview=GitPlatforms.createReview(route.provider);message='Example checks restarted: c2 has a failed check and the approval is for c1.'; }
+      else if(action==='policy') {const mode=platformReview.policy.checks==='required'?'recommended':'required';platformReview=GitPlatforms.createReview(route.provider,mode);message=mode==='recommended'?'The unresolved checks are recommendations in this example. Merge permission and conflicts still apply.':'The latest check and approval are required again in this example.';}
+      else {const next=GitPlatforms.transitionReview(platformReview,{type:action});if(next){platformReview=next;message=action==='merge'?'The example request is marked merged. Actual history depends on the chosen merge method.':action==='approve'?'The example reviewer approved '+next.revision+'.':'The example check passed for '+next.revision+'.';}else message=platformReview.request==='merged'?'This example is already merged. Restart the checks to try again.':'Merge blocked. '+GitPlatforms.mergeStatus(platformReview).blockers.join(' ');}
+      document.getElementById('platformReviewState').innerHTML=platformReviewMarkup(platformReview);
+      document.getElementById('platformPolicy').textContent=platformReview.policy.checks==='required'?'Example policy: a successful check and an independent approval for the latest revision are required. The acting user has merge permission and there are no conflicts.':'Example policy: check success and current approval are recommended. The acting user has merge permission and there are no conflicts.';
+      const modeButton=document.querySelector('[data-platform-action="policy"]');if(modeButton)modeButton.textContent=platformReview.policy.checks==='required'?'Compare recommended checks':'Return to required checks';
+      document.getElementById('platformReviewFeedback').textContent=message;
+    });
     let learningShell = '';
     function learningDirectoryCommands(setup) {
       if (!learningShell) return '';
@@ -4798,12 +5114,16 @@ jobs:
     function renderLearning(hash) {
       const container = document.getElementById('learningCourse');
       if (!container) return;
+      container.hidden=false;
+      document.getElementById('learningIllustrations').hidden=true;
+      document.getElementById('learn').classList.remove('illustrations-open');
+      if(hash==='#learn/platforms'||hash.startsWith('#learn/platforms/')){renderPlatformLearning(hash);return;}
       const route = GitLearning.route(hash);
       const item = route.valid && route.lesson ? GitLearning.lesson(route.lesson) : null;
       document.getElementById('learn').classList.toggle('lesson-open', Boolean(item));
       if (!item) {
-        const optional=GitLearning.lessons.find(lesson=>lesson.optional),core=GitLearning.lessons.filter(lesson=>!lesson.optional);
-        container.innerHTML = `${!route.valid && hash.startsWith('#learn/') ? '<p role="status">That lesson or checkpoint is unavailable. Choose a lesson below.</p>' : ''}<nav aria-label="Practical lessons"><div class="course-setup"><a href="#learn/${h(optional.id)}/${h(optional.checkpoints[0].id)}">${h(optional.title)} (optional)</a><p>${h(optional.outcome)}</p></div><ol class="course-list">${core.map((lesson,index) => `<li><a href="#learn/${h(lesson.id)}/${h(lesson.checkpoints[0].id)}">${index===0?'<span class="course-start-label">Start here</span>':''}${h(lesson.title)}</a><p>${h(lesson.summary||lesson.outcome)}</p></li>`).join('')}</ol></nav>`;
+        const start=GitLearning.lessons.find(lesson=>!lesson.optional);
+        container.innerHTML = `${!route.valid && hash.startsWith('#learn/') ? '<p role="status">That lesson or checkpoint is unavailable. Choose a course below.</p>' : ''}${learningPathways(start)}`;
         return;
       }
       const point = GitLearning.checkpoint(item.id, route.checkpoint);
@@ -4813,8 +5133,10 @@ jobs:
       const setup = item.setup;
       container.innerHTML = `
         <div class="lesson-layout">
-          <nav class="lesson-outline" aria-label="Lesson checkpoints"><a href="#learn">All lessons</a><ol>${item.checkpoints.map(step => `<li><a href="${link(step)}" ${step.id === point.id ? 'aria-current="step"' : ''}>${h(step.title)}${step.id===point.id?'<span class="current-step-label" aria-hidden="true">Current checkpoint</span>':''}</a></li>`).join('')}</ol></nav>
+          ${fundamentalsTree(item,point)}
           <article class="lesson-reading" aria-labelledby="lessonTitle">
+            ${recoveryPracticeReturn()}
+            ${GitPlatforms.returnContext(location.search)?platformReturnLink(GitPlatforms.returnContext(location.search)):''}
             <h3 id="lessonTitle" tabindex="-1">${h(item.title)}</h3>
             ${position===0?`<p>${h(item.outcome)}</p><p><strong>Before you start:</strong> ${h(item.prerequisites)}</p>`:`<details class="learning-about"><summary>About this lesson</summary><p>${h(item.outcome)}</p><p><strong>Before you start:</strong> ${h(item.prerequisites)}</p><p>This page cannot inspect or grade your repository.</p></details>`}
             <p class="learning-example-note">${position===0?'This is a browser illustration; its controls change only the example. This page cannot inspect or grade your repository.':'Browser example only; your local files change when you run commands yourself.'} Practise in <code>${h(item.directory)}</code>.</p>
@@ -4838,10 +5160,11 @@ jobs:
               <section class="learning-setup-stage" aria-labelledby="setupSnapshotTitle"><h4 id="setupSnapshotTitle">3. Create the starting snapshot</h4>
               <p>${h(setup.explanation)}</p>${Object.entries(setup.files).map(([file,content])=>`<p class="learning-output-label">${h(file)}</p><pre class="learning-output"><code>${h(content)}</code></pre>`).join('')}
               ${learningCommands(setup.actions, setup.kind==='remote-workspace'?'Publish the initial snapshot and prepare the partner copy':'Record the starting snapshot')}
-              <p><strong>Starting observation:</strong> ${h(item.checkpoints[0].observation)}</p></section>
+              </section>
               <p>Fresh entry at a later checkpoint: complete this setup, then perform the preceding checkpoints in order. Browser navigation does not perform those actions in your local repository.</p>
             </details>
             <section aria-labelledby="checkpointTitle"><p>Checkpoint ${position + 1} of ${item.checkpoints.length}</p><h4 id="checkpointTitle" tabindex="-1">${h(point.title)}</h4><p>${h(point.instruction)}</p>
+              ${point.prediction ? `<fieldset class="learning-prediction"><legend>${h(point.prediction.question)}</legend>${point.prediction.choices.map(choice => `<button type="button" data-prediction="${h(choice.id)}">${h(choice.text)}</button>`).join('')}<button type="button" data-learning-reveal>Reveal answer</button><button type="button" data-learning-retry>Try again</button><p id="learningFeedback" role="status" aria-live="polite"></p></fieldset>` : ''}
               ${learningRecoveryGate(point.gate)}
               ${learningActions(point.actions)}
               ${item.id==='branches'?learningBranchComparison(item,position):point.state.repositories?learningRepositories(point.state.repositories):point.state.refs?`<div class="learning-reference-state"><p><strong>Example checkout:</strong> HEAD names <code>${h(point.state.branch)}</code>; current commit <code>${h(point.state.headCommit)}</code>.</p><p>Branch tips below use commit labels, not actual object IDs.</p><dl class="learning-ref-list">${Object.entries(point.state.refs).map(([name,tip])=>`<div><dt><code>${h(name)}</code></dt><dd>${h(tip)}</dd></div>`).join('')}</dl></div>`:''}
@@ -4851,13 +5174,20 @@ jobs:
               <p><strong>Expected observation:</strong> ${h(point.observation)}</p><pre class="learning-output" aria-label="Illustrative short status"><code>${h(point.state.status || '(no output)')}</code></pre>
               ${point.diffs ? `<div class="learning-diffs">${[['working','git diff','Index → working file'],['staged','git diff --staged','HEAD → index']].map(([key,command,comparison])=>`<figure><figcaption><code>${h(command)}</code>: ${h(comparison)}</figcaption><pre class="learning-output" data-learning-diff="${key}"><code>${h(point.diffs[key] || '(no output: these contents agree)')}</code></pre></figure>`).join('')}</div><p class="learning-output-note">Diff excerpts show removed lines with − and added lines with +. Git also prints file headers and line numbers; those are omitted here.</p>` : ''}
               <p class="learning-output-note">Status above is illustrative. Short status uses the first column for the index and the second for the working file. Paths, commit IDs and commit summary output can vary in your terminal.</p>
-              ${point.prediction ? `<fieldset class="learning-prediction"><legend>${h(point.prediction.question)}</legend>${point.prediction.choices.map(choice => `<button type="button" data-prediction="${h(choice.id)}">${h(choice.text)}</button>`).join('')}<button type="button" data-learning-reveal>Reveal answer</button><button type="button" data-learning-retry>Try again</button><p id="learningFeedback" role="status" aria-live="polite"></p></fieldset>` : ''}
+
               ${point.recovery?`<p><a data-learning-reference href="${h(GitLearning.referenceUrl('card-conflict',item.id,point.id))}">Confirmed merge recovery steps</a></p>`:''}
               ${point.alternative?`<details class="learning-alternative"><summary>${h(point.alternative.title)}</summary><h5>When to stop</h5><p>${h(point.alternative.stop)}</p><h5>Check first</h5>${learningCommands(point.alternative.checks,'Confirm the practice merge state')}<p><strong>What changes:</strong> ${h(point.alternative.effect)}</p><p>${h(GitRecovery.recipes[point.alternative.recipe].failure)}</p>${learningActions(point.alternative.actions)}<p>${h(point.alternative.after)}</p><p><a href="${h(GitLearning.sources[point.alternative.source])}" target="_blank" rel="noopener noreferrer">Official merge documentation</a></p></details>`:''}
             </section>
             <nav class="lesson-movement" aria-label="Move through the example">${position > 0 ? `<a href="${link(item.checkpoints[position-1])}">← ${h(item.checkpoints[position-1].title)}</a>` : ''}${position < item.checkpoints.length-1 ? `<a href="${link(item.checkpoints[position+1])}">${h(item.checkpoints[position+1].title)} →</a>` : ''}<button type="button" data-learning-reset>Restart browser example</button></nav>
-            ${position === item.checkpoints.length-1 ? `<section class="learning-transfer"><h4>${h(item.independent.title)}</h4><p>${h(item.independent.task)}</p><details><summary>Worked answer and verification</summary><p>${h(item.independent.answer)}</p>${item.independent.actions.map((action,index) => (index===item.independent.gateBefore?learningRecoveryGate(item.independent.gate):'')+(action.kind === 'edit' ? learningEdits([action]) : learningCommands([action]))).join('')}${learningCommands(item.independent.inspect, 'Verify the independent task')}</details></section>` : ''}
+            ${position===item.checkpoints.length-1?independentPractice({
+              ...item.independent,
+              evidence:'Start in '+item.directory+' with the state shown in the final checkpoint.',
+              answerLabel:'Worked answer and verification'
+            },item.independent.actions.map((action,index)=>
+              (index===item.independent.gateBefore?learningRecoveryGate(item.independent.gate):'')+learningActions([action])
+            ).join('')+learningCommands(item.independent.inspect,'Verify the independent task')):''}
             <p><a data-learning-reference href="${h(GitLearning.referenceUrl(item.reference,item.id,point.id))}">${h(item.referenceLabel || 'Staging and commit reference')}</a></p>
+            ${item.id==='remotes'?'<p><a data-platform-link href="#learn/platforms">Practise hosted collaboration on GitHub, Bitbucket and GitLab</a></p>':''}
             ${position===item.checkpoints.length-1 && GitLearning.lessons[GitLearning.lessons.indexOf(item)+1] ? `<p class="next-lesson"><a href="#learn/${h(GitLearning.lessons[GitLearning.lessons.indexOf(item)+1].id)}/${h(GitLearning.lessons[GitLearning.lessons.indexOf(item)+1].checkpoints[0].id)}">Next lesson: ${h(GitLearning.lessons[GitLearning.lessons.indexOf(item)+1].title)}</a></p>` : ''}
             <p class="learning-sources">Official Git documentation: ${item.sources.map(key => `<a href="${h(GitLearning.sources[key])}" target="_blank" rel="noopener noreferrer">${h(key)}</a>`).join(' · ')}</p>
             <details id="learningSupport"><summary>Git version and practice settings</summary><p>Commands use Git 2.23+ syntax. Fixtures were tested on Git 2.56.0.windows.4; actual Git 2.23 runtime compatibility remains unverified. Directory setup was executed in Bash and Windows PowerShell 5.1.</p><p>Practice setup omits template hooks, uses each new repository’s own hooks directory, turns off commit signing here, and uses a plain pager. Global settings and other repositories are unchanged. These choices isolate the exercise from personal defaults; do not apply them to an existing project.</p></details>
@@ -4896,6 +5226,12 @@ jobs:
       if (!id) return;
       const target = document.getElementById(id);
       if (target) {
+        const illustrations=target.closest('#learningIllustrations');
+        if (illustrations) {
+          illustrations.hidden=false;
+          document.getElementById('learningCourse').hidden=true;
+          document.getElementById('learn').classList.add('illustrations-open');
+        }
         if(target.tagName==='DETAILS')target.open=true;
         const panel = target.closest('[data-destination-panel]');
         if (panel) setDestination(panel.dataset.destinationPanel);
@@ -4935,7 +5271,7 @@ jobs:
       }
     }
 
-    function handleHashRoute() {
+    function handleHashRoute(_event, selectorTop=null) {
       const routeUrl = window.location.href || String(window.location.pathname) + (window.location.search || '') + (window.location.hash || '');
       if (lastHandledUrl === routeUrl) return;
       routing = true;
@@ -4943,6 +5279,19 @@ jobs:
         const learningHash = window.location.hash || '';
         renderLearning(learningHash);
         renderReferenceLearningContext();
+        if(learningHash==='#learn/platforms'||learningHash.startsWith('#learn/platforms/')) {
+          setDestination('learn');
+          const route=GitPlatforms.route(learningHash),heading=document.getElementById(['lesson','extra'].includes(route.view)?'platformCheckpointTitle':'platformTitle');
+          const selected=selectorTop===null?null:document.querySelector('#learningCourse .platform-switch [aria-current="page"]');
+          if(selected) {
+            selected.focus({preventScroll:true});
+            const top=selected.closest('.platform-switch').getBoundingClientRect().top;
+            if(Math.abs(top-selectorTop)>1)window.scrollBy({top:top-selectorTop,behavior:'instant'});
+          } else focusLearningHeading(heading);
+          announceState(route.provider?GitPlatforms.provider(route.provider).name+'. '+heading.textContent:'Choose a platform or compare their workflows.');
+          lastLearningRoute=null;exactLearningReturn=false;
+          return;
+        }
         if (learningHash.startsWith('#learn/')) {
           setDestination('learn');
           document.querySelectorAll('#learningCourse .learning-graph-scroll').forEach(region=>{region.scrollLeft=region.scrollWidth;});

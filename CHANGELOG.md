@@ -1,5 +1,14 @@
 # Changelog
 
+## Learning and platform training (2026-11-24)
+
+- Added dedicated areas for Git fundamentals, hosted platform training, and interactive concept illustrations.
+- Moved the core syllabus into the fundamentals navigation tree, with checkpoints under the active lesson.
+- Added seven lessons covering GitHub, Bitbucket Cloud, and GitLab, with browser evidence and optional hosted walkthroughs. Provider switching keeps the current checkpoint and selector position.
+- Added independent practice with optional hints, verification criteria, and separate worked answers.
+- Put recovery prerequisites and consequences before commands and added return links between recovery guidance and practice.
+- Ranked reference results, applied filters during searches, and added explicit sharing for search links.
+
 ## Consistency follow-up (2026-11-03)
 
 - Removed contradictory static risk badges and derived consequence filtering from the active recipe.
