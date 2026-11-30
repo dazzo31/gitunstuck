@@ -121,7 +121,16 @@ const br = s => brotliCompressSync(enc(s), { params: { [constants.BROTLI_PARAM_Q
 // Inline the shared recovery module so the deployed artifact stays self-contained.
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
 const dirty=Boolean(execFileSync('git',['status','--porcelain','--untracked-files=normal'],{cwd:ROOT,encoding:'utf8'}).trim());
-const inputs=['index.html','recovery.js','learning.js','platform-learning.js','scripts/build.mjs','package-lock.json',...readdirSync(ROOT).filter(name=>extname(name)==='.svg')].sort();
+const STATIC_EXTRA_FILES = readdirSync(ROOT).filter(name =>
+  statSync(join(ROOT, name)).isFile() && (
+    extname(name) === '.svg' ||
+    name === 'sitemap.xml' ||
+    name === 'robots.txt' ||
+    name === 'BingSiteAuth.xml' ||
+    /^google[a-f0-9]+\.html$/i.test(name)
+  )
+);
+const inputs=['index.html','recovery.js','learning.js','platform-learning.js','scripts/build.mjs','package-lock.json',...STATIC_EXTRA_FILES].sort();
 const fingerprint=createHash('sha256');
 for(const name of inputs)fingerprint.update(name+'\0').update(readFileSync(join(ROOT,name)));
 const sourceHash=fingerprint.digest('hex');
@@ -165,13 +174,11 @@ mkdirSync(DIST, { recursive: true });
 writeFileSync(join(DIST, 'index.html'), minified);
 writeFileSync(join(DIST, '.nojekyll'), '');
 
-// Copy the static assets the page references (icons, favicons, wordmarks).
+// Copy static assets the page and search engines reference (SVGs, sitemap, verification files).
 let copied = 0;
-for (const f of readdirSync(ROOT)) {
-  if (extname(f) !== '.svg') continue;
-  if (!statSync(join(ROOT, f)).isFile()) continue;
+for (const f of STATIC_EXTRA_FILES) {
   copyFileSync(join(ROOT, f), join(DIST, f));
   copied++;
 }
 
-console.log(`\nwrote dist/index.html + ${copied} svg assets + .nojekyll`);
+console.log(`\nwrote dist/index.html + ${copied} static assets + .nojekyll`);
