@@ -7,11 +7,15 @@ const path = require('path');
 const indexPath = path.join(__dirname, '..', 'index.html');
 const indexHtml = fs.readFileSync(indexPath, 'utf8');
 
-const scriptMatch = indexHtml.match(/<script>([\s\S]*?)<\/script>/);
-if (!scriptMatch) {
+const openScript = '<script>';
+const closeScript = '</script>';
+const scriptStart = indexHtml.indexOf(openScript);
+const scriptEnd = scriptStart === -1 ? -1 : indexHtml.indexOf(closeScript, scriptStart + openScript.length);
+if (scriptStart === -1 || scriptEnd === -1) {
   console.error('FAIL: Could not locate <script> tag in index.html');
   process.exit(1);
 }
+const scriptContent = indexHtml.slice(scriptStart + openScript.length, scriptEnd);
 
 // Sandbox environment for evaluating script functions without DOM errors
 const sandbox = {
@@ -36,7 +40,7 @@ const sandbox = {
 };
 
 const fn = new Function('document', 'window', 'localStorage', 'setTimeout', 'navigator', 'GitRecovery', `
-  ${scriptMatch[1]}
+  ${scriptContent}
   return { normalizeTerminalInput, analyzeGitOutput, forgeScenarios, sampleTerminalOutputs, extractGitContext, sanitizeGitToken, stripBashComments, convertModernToLegacy, fourZoneData };
 `);
 
@@ -302,8 +306,19 @@ assert(fs.existsSync(path.join(__dirname, '../gitunstuck-favicon-light.svg')), '
 
 // Suite 12: GitHub Sponsors & Buy Me a Coffee Funding System
 console.log('\nSuite 12: GitHub Sponsors & Buy Me a Coffee Funding System');
-assert(indexHtml.includes('https://github.com/sponsors/dazzo31'), 'Footer links to GitHub Sponsors URL');
-assert(indexHtml.includes('https://buymeacoffee.com/dazzo31'), 'Header pill and footer link to Buy Me a Coffee URL');
+function hasExactUrl(text, expectedOrigin, expectedPath) {
+  const matches = text.match(/https:\/\/[^\s"'<>)]+/g) || [];
+  return matches.some(raw => {
+    try {
+      const parsed = new URL(raw);
+      return parsed.origin === expectedOrigin && parsed.pathname === expectedPath;
+    } catch (_) {
+      return false;
+    }
+  });
+}
+assert(hasExactUrl(indexHtml, 'https://github.com', '/sponsors/dazzo31'), 'Footer links to GitHub Sponsors URL');
+assert(hasExactUrl(indexHtml, 'https://buymeacoffee.com', '/dazzo31'), 'Header pill and footer link to Buy Me a Coffee URL');
 assert(indexHtml.includes('class="sponsor-pill-btn"') && indexHtml.includes('target="_blank"') && indexHtml.includes('Buy me a coffee'), 'Header controls group contains accessible sponsor pill button with Buy me a coffee wording');
 assert(indexHtml.includes('id="sponsorCard"') && indexHtml.includes('class="footer-sponsor-card"'), 'Footer contains dedicated sponsor card');
 assert(indexHtml.includes('Open Learning Resource &amp; Time Saver'), 'Sponsor messaging emphasizes learning resource and time saver angle');
@@ -314,8 +329,8 @@ const fundingYml = fs.readFileSync(path.join(__dirname, '../.github/FUNDING.yml'
 assert(fundingYml.includes('github: dazzo31'), 'FUNDING.yml configures github user dazzo31');
 assert(fundingYml.includes('buy_me_a_coffee: dazzo31'), 'FUNDING.yml configures buy_me_a_coffee user dazzo31');
 const readmeMd = fs.readFileSync(path.join(__dirname, '../README.md'), 'utf-8');
-assert(readmeMd.includes('https://github.com/sponsors/dazzo31'), 'README.md contains GitHub Sponsors badges and link');
-assert(readmeMd.includes('https://buymeacoffee.com/dazzo31'), 'README.md contains Buy Me a Coffee badges and link');
+assert(hasExactUrl(readmeMd, 'https://github.com', '/sponsors/dazzo31'), 'README.md contains GitHub Sponsors badges and link');
+assert(hasExactUrl(readmeMd, 'https://buymeacoffee.com', '/dazzo31'), 'README.md contains Buy Me a Coffee badges and link');
 assert(fs.existsSync(path.join(__dirname, '../LICENSE')), 'MIT LICENSE file deployed in repo root');
 
 // Suite 13: Interactive 4-Zone Architecture & Visual Data Flow Widget
