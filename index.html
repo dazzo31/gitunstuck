@@ -3462,11 +3462,11 @@ jobs:
     }
 
     function renderUndoSolution(locationKey) {
-      const data = undoSolutions[locationKey];
-      if (!data || !treeSolutionPanel) return;
+      const safeKey = Object.keys(undoRecipeKeys).find(k => k === locationKey);
+      if (!safeKey || !undoSolutions[safeKey] || !treeSolutionPanel) return;
 
-      treeSolutionPanel.innerHTML = renderRecoveryRecipe(undoRecipeKeys[locationKey]) +
-        `<button type="button" class="card-link-btn" onclick="copyDecisionLink('${locationKey}', this)">Copy link to this solution</button>`;
+      treeSolutionPanel.innerHTML = renderRecoveryRecipe(undoRecipeKeys[safeKey]) +
+        `<button type="button" class="card-link-btn" onclick="copyDecisionLink('${safeKey}', this)">Copy link to this solution</button>`;
 
     }
 
@@ -4751,15 +4751,30 @@ jobs:
       return text;
     }
 
+    function detectForgeHost(text) {
+      if (!text) return '';
+      const hostMap = { 'github.com': 'github', 'gitlab.com': 'gitlab', 'bitbucket.org': 'bitbucket' };
+      const urlMatches = text.match(/https?:\/\/[^\s'"<>]+/gi) || [];
+      for (const rawUrl of urlMatches) {
+        try {
+          const host = new URL(rawUrl).hostname.toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(hostMap, host)) return hostMap[host];
+        } catch (_) {}
+      }
+      const sshMatches = text.match(/\bgit@([a-z0-9.-]+):/gi) || [];
+      for (const rawSsh of sshMatches) {
+        const host = rawSsh.slice(4, -1).toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(hostMap, host)) return hostMap[host];
+      }
+      return '';
+    }
+
     if (searchInput) {
       searchInput.addEventListener('paste', (e) => {
         const pasted = (e.clipboardData || window.clipboardData)?.getData('text');
         if (pasted) {
           const clean = normalizeTerminalInput(pasted);
-          let detectedHost = '';
-          if (clean.includes('github.com')) detectedHost = 'github';
-          else if (clean.includes('gitlab.com')) detectedHost = 'gitlab';
-          else if (clean.includes('bitbucket.org')) detectedHost = 'bitbucket';
+          const detectedHost = detectForgeHost(clean);
 
           if (detectedHost) {
             activeForge = detectedHost;
@@ -5671,18 +5686,19 @@ nothing to commit, working tree clean`
     function renderZoneDetail(zoneKey) {
       const panel = document.getElementById('zoneDetailPanel');
       if (!panel) return;
-      const data = {...(fourZoneData[zoneKey] || fourZoneData.working)};
+      const safeZoneKey = Object.keys(fourZoneData).find(k => k === zoneKey) || 'working';
+      const data = {...fourZoneData[safeZoneKey]};
       const point = GitLearning.checkpoint('staging', zoneCheckpointId);
-      if (['working','staging','local'].includes(zoneKey)) {
+      if (['working','staging','local'].includes(safeZoneKey)) {
         data.statusTitle = 'Illustrative short status for notes.txt:';
         data.statusSnippet = point.state.status || '(no output)';
-      } else if (zoneKey === 'remote') data.statusSnippet = 'No remote is configured in this staging example.';
+      } else if (safeZoneKey === 'remote') data.statusSnippet = 'No remote is configured in this staging example.';
 
       panel.innerHTML = `
         <div class="zone-detail-title">
           <span style="font-size:1.4rem;" aria-hidden="true">${data.icon}</span>
           <span>${h(data.title)}</span>
-          <span class="zone-pill ${zoneKey === 'working' ? 'zone-pill-work' : zoneKey === 'staging' ? 'zone-pill-stage' : zoneKey === 'local' ? 'zone-pill-local' : zoneKey === 'remote' ? 'zone-pill-remote' : 'zone-pill-stage'}" style="margin-left:auto;">${h(data.zonePill)}</span>
+          <span class="zone-pill ${safeZoneKey === 'working' ? 'zone-pill-work' : safeZoneKey === 'staging' ? 'zone-pill-stage' : safeZoneKey === 'local' ? 'zone-pill-local' : safeZoneKey === 'remote' ? 'zone-pill-remote' : 'zone-pill-stage'}" style="margin-left:auto;">${h(data.zonePill)}</span>
         </div>
         <div class="zone-detail-concept">${h(data.concept)}</div>
 
@@ -5720,31 +5736,31 @@ nothing to commit, working tree clean`
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <button type="button" class="btn-clear-analyzer" onclick="jumpToTarget('${data.relatedCardId}')">View Detailed ${h(data.zonePill)} Recipe →</button>
-          <button type="button" class="card-link-btn" onclick="copyDecisionLink('zone-${zoneKey}', this)" aria-label="Copy direct link to this zone" title="Copy direct link"><svg class="tota-icon tota-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Link</button>
+          <button type="button" class="card-link-btn" onclick="copyDecisionLink('zone-${safeZoneKey}', this)" aria-label="Copy direct link to this zone" title="Copy direct link"><svg class="tota-icon tota-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Link</button>
         </div>
       `;
     }
 
     function selectFourZone(zoneKey) {
-      if (!fourZoneData[zoneKey]) zoneKey = 'working';
-      activeZoneKey = zoneKey;
+      const safeZoneKey = Object.keys(fourZoneData).find(k => k === zoneKey) || 'working';
+      activeZoneKey = safeZoneKey;
 
       const zoneCards = document.querySelectorAll('.zone-card');
       zoneCards.forEach(card => {
-        const isSelected = card.getAttribute('data-zone') === zoneKey;
+        const isSelected = card.getAttribute('data-zone') === safeZoneKey;
         card.classList.toggle('active', isSelected);
         card.setAttribute('aria-selected', isSelected ? 'true' : 'false');
       });
 
       const stepBtns = document.querySelectorAll('.zone-step-btn');
       stepBtns.forEach(btn => {
-        const isPressed = btn.getAttribute('data-step') === zoneKey;
+        const isPressed = btn.getAttribute('data-step') === safeZoneKey;
         btn.classList.toggle('active', isPressed);
         btn.setAttribute('aria-pressed', isPressed ? 'true' : 'false');
       });
 
-      renderZoneDetail(zoneKey);
-      announceState(`Selected ${fourZoneData[zoneKey].title}`);
+      renderZoneDetail(safeZoneKey);
+      announceState(`Selected ${fourZoneData[safeZoneKey].title}`);
     }
 
     window.selectFourZone = selectFourZone;

@@ -76,20 +76,40 @@ async function minifyHtml(html) {
   html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,
     (_, a, body, b) => a + mask(JSON.stringify(JSON.parse(body))) + b);
 
-  // 3. Inline scripts. Process from the end so earlier offsets remain valid.
-  const scriptBlocks = [...html.matchAll(/(<script>)([\s\S]*?)(<\/script>)/g)];
-  for (const match of scriptBlocks.reverse()) {
-    const minifiedScript = await minifyJs(match[2]);
-    html = html.slice(0, match.index) + match[1] + mask(minifiedScript) + match[3] +
-      html.slice(match.index + match[0].length);
+  // 3. Inline scripts. Scan with indexOf to avoid fragile tag regexes.
+  const openTag = '<script>';
+  const closeTag = '</script>';
+  let cursor = 0;
+  while (true) {
+    const start = html.indexOf(openTag, cursor);
+    if (start === -1) break;
+    const bodyStart = start + openTag.length;
+    const end = html.indexOf(closeTag, bodyStart);
+    if (end === -1) break;
+    const minifiedScript = await minifyJs(html.slice(bodyStart, end));
+    const replacement = openTag + mask(minifiedScript) + closeTag;
+    html = html.slice(0, start) + replacement + html.slice(end + closeTag.length);
+    cursor = start + replacement.length;
   }
 
   // 4. Verbatim regions - whitespace here is content
   html = html.replace(/<pre[\s\S]*?<\/pre>/gi, m => mask(m));
   html = html.replace(/<textarea[\s\S]*?<\/textarea>/gi, m => mask(m));
 
-  // 5. HTML comments (keep conditional comments)
-  html = html.replace(/<!--(?!\[)[\s\S]*?-->/g, '');
+  // 5. HTML comments (keep conditional comments; strip iteratively with indexOf)
+  let commentCursor = 0;
+  while (true) {
+    const cStart = html.indexOf('<!--', commentCursor);
+    if (cStart === -1) break;
+    if (html[cStart + 4] === '[') {
+      commentCursor = cStart + 4;
+      continue;
+    }
+    const cEnd = html.indexOf('-->', cStart + 4);
+    if (cEnd === -1) break;
+    html = html.slice(0, cStart) + html.slice(cEnd + 3);
+    commentCursor = cStart;
+  }
 
   // 6. Remove line indentation. Newlines are kept, so inline text still
   //    renders with its inter-word whitespace intact.
@@ -152,9 +172,19 @@ const save = (a, b) => ((a - b) / 1024).toFixed(1) + ' KB (' + (100 * (a - b) / 
 console.log('  saved     brotli ' + save(br(source), br(minified)));
 
 // Sanity: minification must not change the number of <script>/<style> tags
-const count = (s, re) => (s.match(re) || []).length;
-for (const [label, re] of [['<script>', /<script/g], ['<style>', /<style/g], ['<pre>', /<pre/gi]]) {
-  const a = count(source, re), b = count(minified, re);
+const countToken = (s, token, caseInsensitive = false) => {
+  const hay = caseInsensitive ? s.toLowerCase() : s;
+  const needle = caseInsensitive ? token.toLowerCase() : token;
+  let total = 0;
+  let pos = 0;
+  while ((pos = hay.indexOf(needle, pos)) !== -1) {
+    total++;
+    pos += needle.length;
+  }
+  return total;
+};
+for (const [label, token, ci] of [['<script>', '<script', false], ['<style>', '<style', false], ['<pre>', '<pre', true]]) {
+  const a = countToken(source, token, ci), b = countToken(minified, token, ci);
   if (a !== b) { console.error(`\nFAIL: ${label} count changed ${a} -> ${b}`); process.exit(1); }
 }
 if (!minified.includes('</html>')) { console.error('\nFAIL: output truncated'); process.exit(1); }
